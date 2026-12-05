@@ -253,33 +253,37 @@
         }
       };
 
-      const ONTOLOGY_LABELS = {
+      const BILINGUAL_CATS = {
+        archeologicalsite: { fr: "Site archéologique", en: "Archaeological site" },
+        archaeologicalsite: { fr: "Site archéologique", en: "Archaeological site" },
+        castle: { fr: "Château & domaine", en: "Castle & estate" },
+        cityheritage: { fr: "Patrimoine urbain", en: "City heritage" },
+        culturalsite: { fr: "Site culturel", en: "Cultural site" },
         culturalheritage: { fr: "Patrimoine culturel", en: "Cultural heritage" },
         museum: { fr: "Musée", en: "Museum" },
+        musee: { fr: "Musée", en: "Museum" },
+        museedefrance: { fr: "Musée de France", en: "Museum of France" },
         pointofinterest: { fr: "Lieu d’intérêt", en: "Point of interest" },
         placeofinterest: { fr: "Site touristique", en: "Tourist site" },
         restaurant: { fr: "Gastronomie", en: "Dining" },
+        gastronomie: { fr: "Gastronomie", en: "Gastronomy" },
         accommodation: { fr: "Hébergement", en: "Stay" },
+        hebergement: { fr: "Hébergement", en: "Stay" },
         event: { fr: "Événement", en: "Event" },
-        sportsandleisureplace: { fr: "Loisirs & culture", en: "Leisure & culture" }
-      };
-
-      const CATEGORY_EN = {
-        "experience culturelle": "Cultural experience",
-        "musee de france": "Museum of France",
-        "musée": "Museum",
-        "musee": "Museum",
-        "patrimoine culturel": "Cultural heritage",
-        "monument": "Monument",
-        "festival": "Festival",
-        "exposition": "Exhibition",
-        "parc et jardin": "Park & garden",
-        "nature": "Nature & outdoors",
-        "gastronomie": "Gastronomy",
-        "vignoble": "Vineyard & wine",
-        "spectacle": "Performing arts",
-        "événement": "Event",
-        "evenement": "Event"
+        evenement: { fr: "Événement", en: "Event" },
+        festival: { fr: "Festival", en: "Festival" },
+        exposition: { fr: "Exposition", en: "Exhibition" },
+        monument: { fr: "Monument", en: "Monument" },
+        garden: { fr: "Jardin remarquable", en: "Remarkable garden" },
+        jardin: { fr: "Jardin remarquable", en: "Remarkable garden" },
+        zoo: { fr: "Parc zoologique", en: "Zoo" },
+        localbusiness: { fr: "Adresse & commerce", en: "Local venue" },
+        sportsandleisureplace: { fr: "Loisirs & culture", en: "Leisure & culture" },
+        loisirsculture: { fr: "Loisirs & culture", en: "Leisure & culture" },
+        experienceculturelle: { fr: "Expérience culturelle", en: "Cultural experience" },
+        experiencetouristique: { fr: "Expérience touristique", en: "Tourist experience" },
+        product: { fr: "Découverte & terroir", en: "Local discovery" },
+        roadtour: { fr: "Parcours panoramique", en: "Scenic route" }
       };
 
       const REGION_EN = {
@@ -332,6 +336,10 @@
           .trim();
       }
 
+      function compactKey(str) {
+        return normalize(str).replace(/[^a-z0-9]/g, "");
+      }
+
       function getSafeExternalUrl(rawUrl) {
         const s = String(rawUrl || "").trim();
         if (!s || !/^https?:\/\//i.test(s)) return "";
@@ -342,22 +350,29 @@
         return s;
       }
 
-      function cleanOntologyPart(rawPart, lang) {
-        const s = String(rawPart || "").trim();
+      function cleanSingleCategoryPart(rawPart, lang) {
+        let s = String(rawPart || "").trim();
         if (!s) return "";
-        const hashIdx = s.lastIndexOf("#");
-        const token = hashIdx >= 0 ? s.slice(hashIdx + 1) : s;
-        const cleanToken = token.replace(/[^a-zA-Z0-9_-]/g, "");
-        const key = cleanToken.toLowerCase();
 
-        if (ONTOLOGY_LABELS[key]) {
-          return ONTOLOGY_LABELS[key][lang] || ONTOLOGY_LABELS[key].fr;
+        // Ha schema.org vagy hasonló URL, csak a # vagy / utáni részt vesszük
+        s = s.replace(/^https?:\/\/(www\.)?schema\.org[#/]?/i, "");
+        const hashIdx = s.lastIndexOf("#");
+        if (hashIdx >= 0) {
+          s = s.slice(hashIdx + 1);
+        } else if (s.startsWith("http")) {
+          const slashIdx = s.lastIndexOf("/");
+          s = slashIdx >= 0 ? s.slice(slashIdx + 1) : s;
         }
 
-        const spaced = cleanToken
+        const spaced = s
           .replace(/([a-z])([A-Z])/g, "$1 $2")
           .replace(/[_-]+/g, " ")
           .trim();
+
+        const key = compactKey(spaced);
+        if (BILINGUAL_CATS[key]) {
+          return BILINGUAL_CATS[key][lang] || BILINGUAL_CATS[key].fr;
+        }
 
         if (!spaced) return "";
         return spaced.charAt(0).toUpperCase() + spaced.slice(1);
@@ -368,29 +383,46 @@
         const str = String(val).trim();
 
         if (str.includes("http") || str.includes("#") || str.includes("|")) {
-          const parts = str.split("|").map((p) => cleanOntologyPart(p, lang)).filter(Boolean);
+          const parts = str
+            .split("|")
+            .map((p) => cleanSingleCategoryPart(p, lang))
+            .filter(Boolean);
+
           const priority = [
-            "Museum", "Musée",
-            "Cultural heritage", "Patrimoine culturel",
-            "Dining", "Gastronomie",
-            "Stay", "Hébergement",
-            "Event", "Événement"
+            "Musée", "Museum",
+            "Musée de France", "Museum of France",
+            "Patrimoine culturel", "Cultural heritage",
+            "Site culturel", "Cultural site",
+            "Château & domaine", "Castle & estate",
+            "Site archéologique", "Archaeological site",
+            "Patrimoine urbain", "City heritage",
+            "Jardin remarquable", "Remarkable garden",
+            "Gastronomie", "Dining",
+            "Hébergement", "Stay",
+            "Événement", "Event",
+            "Parc zoologique", "Zoo"
           ];
+
           for (const pLabel of priority) {
             if (parts.includes(pLabel)) return pLabel;
           }
+
           const generic = new Set([
-            "Tourist site", "Site touristique",
-            "Point of interest", "Lieu d’intérêt",
-            "Curated route", "Parcours",
+            "Site touristique", "Tourist site",
+            "Lieu d’intérêt", "Point of interest",
+            "Parcours", "Curated route",
             "Ordered list"
           ]);
           const filtered = parts.filter((p) => !generic.has(p));
           return filtered[0] || UI_TEXT[lang].defaultCategory;
         }
 
-        if (lang !== "en") return str;
-        return CATEGORY_EN[normalize(str)] || str;
+        const key = compactKey(str);
+        if (BILINGUAL_CATS[key]) {
+          return BILINGUAL_CATS[key][lang] || BILINGUAL_CATS[key].fr;
+        }
+
+        return str;
       }
 
       function formatCity(val) {
@@ -423,7 +455,6 @@
         });
       }
 
-      // Csoportosítjuk a kategóriákat a megjelenített címke alapján, hogy ne legyen duplikált opció
       function syncCategoryOptions(selectEl, allLabel, items) {
         const prevLabelNorm = selectEl.value;
         const labelMap = new Map();
