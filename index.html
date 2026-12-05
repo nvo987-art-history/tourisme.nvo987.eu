@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVO987 Tourisme — Découvrir la France</title>
+  <meta name="description" content="NVO987 — Culture Visuelle Moderne et Contemporaine. Répertoire de lieux et expériences touristiques en France (DATAtourisme).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tourisme.nvo987.eu/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="https://tourisme.nvo987.eu/">NVO987</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#catalogue" data-i18n="navCatalog">Destinations</a>
+          <a href="#mentions-legales" data-i18n="navLegal">RGPD &amp; Licence</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="art-banner" aria-label="Bannière voyage">
+    <div class="art-banner-grid" aria-hidden="true"></div>
+    <div class="art-banner-glow" aria-hidden="true"></div>
+    <div class="container banner-inner">
+      <div class="banner-mark">
+        <span class="banner-rule"></span>
+        <span class="banner-sub" data-i18n="bannerSub">NVO987 · Tourisme · France</span>
+      </div>
+      <h1 class="banner-headline" data-i18n-html="bannerTitle">Voyager <em>en</em> France</h1>
+    </div>
+  </section>
+
+  <main class="container main-wrap">
+
+    <section id="catalogue" class="directory-section">
+      <div class="toolbar">
+        <div class="search-field">
+          <input
+            type="search"
+            id="searchInput"
+            class="ui-input"
+            placeholder="Rechercher une destination, une ville, une région..."
+            aria-label="Rechercher une destination"
+            autocomplete="off"
+          >
+          <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Effacer" title="Effacer">
+            &times;
+          </button>
+        </div>
+
+        <select id="regionSelect" class="ui-select" aria-label="Filtrer par région">
+          <option value="">Toutes les régions</option>
+        </select>
+
+        <select id="categorySelect" class="ui-select" aria-label="Filtrer par catégorie">
+          <option value="">Toutes les catégories</option>
+        </select>
+
+        <select id="limitSelect" class="ui-select" aria-label="Nombre d'éléments">
+          <option value="18">18</option>
+          <option value="36" selected>36</option>
+          <option value="72">72</option>
+          <option value="all" data-i18n="limitAll">Tout</option>
+        </select>
+      </div>
+
+      <div id="travelGrid" class="cards-grid"></div>
+    </section>
+
+    <section id="mentions-legales" class="legal-block">
+      <div class="legal-panel">
+        <div class="legal-header">
+          <span class="legal-kicker" data-i18n="legalKicker">RGPD · Licence Ouverte 2.0 · Non-responsabilité</span>
+          <h2 data-i18n="legalHeading">Mentions légales, protection des données et licence ouverte</h2>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-item">
+            <h3 data-i18n="legalSourceTitle">Source ouverte &amp; Licence Ouverte 2.0</h3>
+            <p data-i18n-html="legalSourceBody">
+              Les fiches affichées proviennent de données ouvertes publiées notamment via <strong>DATAtourisme</strong> et <a href="https://www.data.gouv.fr" target="_blank" rel="noopener noreferrer">data.gouv.fr</a> sous <strong>Licence Ouverte / Open Licence 2.0</strong>. Dernière mise à jour de la source : <span id="sourceUpdatedDate">non précisée</span> ; synchronisation du catalogue : <span id="localUpdatedDate">en cours</span>.
+            </p>
+          </div>
+
+          <div class="legal-item">
+            <h3 data-i18n="legalGdprTitle">RGPD &amp; vie privée</h3>
+            <p data-i18n-html="legalGdprBody">
+              Ce site fonctionne sans cookie publicitaire ni traceur comportemental intrusif. Aucune donnée personnelle sensible n’est collectée à des fins commerciales. Lorsque vous cliquez vers le site officiel d’un lieu ou d’un organisateur, vous quittez <strong>tourisme.nvo987.eu</strong> et êtes soumis à la politique de confidentialité du site tiers. Pour toute demande relative à vos droits (RGPD) ou au signalement d’une fiche : <a href="mailto:nvo@nvo987.fr">nvo@nvo987.fr</a>.
+            </p>
+          </div>
+
+          <div class="legal-item legal-item-highlight legal-item-full">
+            <h3 data-i18n="legalLiabilityTitle">Absence de lien officiel &amp; exclusion de responsabilité</h3>
+            <p data-i18n-html="legalLiabilityBody">
+              <strong>NVO987</strong> et l’association éditrice n’entretiennent <strong>aucun lien</strong>, mandat, partenariat institutionnel ou rattachement officiel avec les organismes publics, collectivités ou réseaux touristiques à l’origine des données ouvertes, et ce site ne bénéficie d’aucune validation officielle. L’association publie et met en forme des informations issues de licences ouvertes à titre purement informatif : <strong>elle décline toute responsabilité</strong> quant à l’exactitude, l’exhaustivité, la mise à jour des horaires/conditions de voyage, les modifications d’ouverture ou le contenu et la disponibilité des sites externes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact" class="premium-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-box">
+          <span class="footer-eyebrow" data-i18n="footerEyebrow">Édition &amp; Direction Artistique</span>
+          <p class="footer-logo">NVO987</p>
+          <p class="footer-tagline">Culture Visuelle Moderne et Contemporaine</p>
+        </div>
+
+        <div class="footer-meta-badge">
+          <span data-i18n="footerBadgeTop">RGPD · Licence Ouverte 2.0</span>
+          <strong data-i18n="footerBadgeBottom">Publication Indépendante</strong>
+        </div>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-card-col">
+          <span class="footer-col-label" data-i18n="footerMailLabel">Courriel direct</span>
+          <a class="footer-primary-link" href="mailto:nvo@nvo987.fr">nvo@nvo987.fr</a>
+        </div>
+
+        <div class="footer-card-col">
+          <span class="footer-col-label" data-i18n="footerWebLabel">Écosystème numérique</span>
+          <div class="footer-web-list">
+            <a class="footer-web-link" href="https://www.nvo987.fr" target="_blank" rel="noopener noreferrer">
+              <span>www.nvo987.fr</span>
+              <span class="footer-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="footer-web-link" href="https://www.nvo987.eu" target="_blank" rel="noopener noreferrer">
+              <span>www.nvo987.eu</span>
+              <span class="footer-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-card-col">
+          <span class="footer-col-label" data-i18n="footerAnchorsLabel">Repères</span>
+          <div class="footer-anchor-list">
+            <a class="footer-mini-link" href="#catalogue" data-i18n="footerAnchorCatalog">Destinations en France</a>
+            <a class="footer-mini-link" href="#mentions-legales" data-i18n="footerAnchorLegal">RGPD, Licence &amp; Mentions</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-bottom-brand">NVO987</p>
+        <p class="footer-bottom-quote">Culture Visuelle Moderne et Contemporaine</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "nvo987_tourisme_lang";
+
+      const UI_TEXT = {
+        fr: {
+          docTitle: "NVO987 Tourisme — Découvrir la France",
+          navCatalog: "Destinations",
+          navLegal: "RGPD & Licence",
+          navContact: "Contact",
+          bannerSub: "NVO987 · Tourisme · France",
+          bannerTitle: "Voyager <em>en</em> France",
+          searchPlaceholder: "Rechercher une destination, une ville, une région...",
+          allRegions: "Toutes les régions",
+          allCategories: "Toutes les catégories",
+          limitAll: "Tout",
+          siteOfficial: "Site officiel",
+          emptyResults: "Aucune destination ne correspond à ces critères.",
+          loadError: "Impossible de charger les données de voyage.",
+          notSpecified: "non précisée",
+          loading: "en cours",
+          unavailable: "indisponible",
+          defaultCategory: "Expérience culturelle",
+          legalKicker: "RGPD · Licence Ouverte 2.0 · Non-responsabilité",
+          legalHeading: "Mentions légales, protection des données et licence ouverte",
+          legalSourceTitle: "Source ouverte & Licence Ouverte 2.0",
+          legalSourceBody: 'Les fiches affichées proviennent de données ouvertes publiées notamment via <strong>DATAtourisme</strong> et <a href="https://www.data.gouv.fr" target="_blank" rel="noopener noreferrer">data.gouv.fr</a> sous <strong>Licence Ouverte / Open Licence 2.0</strong>. Dernière mise à jour de la source : <span id="sourceUpdatedDate">__SRC__</span> ; synchronisation du catalogue : <span id="localUpdatedDate">__LOC__</span>.',
+          legalGdprTitle: "RGPD & vie privée",
+          legalGdprBody: 'Ce site fonctionne sans cookie publicitaire ni traceur comportemental intrusif. Aucune donnée personnelle sensible n’est collectée à des fins commerciales. Lorsque vous cliquez vers le site officiel d’un lieu ou d’un organisateur, vous quittez <strong>tourisme.nvo987.eu</strong> et êtes soumis à la politique de confidentialité du site tiers. Pour toute demande relative à vos droits (RGPD) ou au signalement d’une fiche : <a href="mailto:nvo@nvo987.fr">nvo@nvo987.fr</a>.',
+          legalLiabilityTitle: "Absence de lien officiel & exclusion de responsabilité",
+          legalLiabilityBody: '<strong>NVO987</strong> et l’association éditrice n’entretiennent <strong>aucun lien</strong>, mandat, partenariat institutionnel ou rattachement officiel avec les organismes publics, collectivités ou réseaux touristiques à l’origine des données ouvertes, et ce site ne bénéficie d’aucune validation officielle. L’association publie et met en forme des informations issues de licences ouvertes à titre purement informatif : <strong>elle décline toute responsabilité</strong> quant à l’exactitude, l’exhaustivité, la mise à jour des horaires/conditions de voyage, les modifications d’ouverture ou le contenu et la disponibilité des sites externes.',
+          footerEyebrow: "Édition & Direction Artistique",
+          footerBadgeTop: "RGPD · Licence Ouverte 2.0",
+          footerBadgeBottom: "Publication Indépendante",
+          footerMailLabel: "Courriel direct",
+          footerWebLabel: "Écosystème numérique",
+          footerAnchorsLabel: "Repères",
+          footerAnchorCatalog: "Destinations en France",
+          footerAnchorLegal: "RGPD, Licence & Mentions"
+        },
+        en: {
+          docTitle: "NVO987 Tourisme — Explore France",
+          navCatalog: "Destinations",
+          navLegal: "GDPR & Licence",
+          navContact: "Contact",
+          bannerSub: "NVO987 · Tourisme · France",
+          bannerTitle: "Travel <em>in</em> France",
+          searchPlaceholder: "Search a destination, city, region...",
+          allRegions: "All regions",
+          allCategories: "All categories",
+          limitAll: "All",
+          siteOfficial: "Official website",
+          emptyResults: "No destinations match your current filters.",
+          loadError: "Unable to load travel data.",
+          notSpecified: "not specified",
+          loading: "loading",
+          unavailable: "unavailable",
+          defaultCategory: "Cultural experience",
+          legalKicker: "GDPR · Open Licence 2.0 · Disclaimer",
+          legalHeading: "Legal notice, data privacy and open licence",
+          legalSourceTitle: "Open data source & Open Licence 2.0",
+          legalSourceBody: 'Listed entries come from open data published notably via <strong>DATAtourisme</strong> and <a href="https://www.data.gouv.fr" target="_blank" rel="noopener noreferrer">data.gouv.fr</a> under <strong>Licence Ouverte / Open Licence 2.0</strong>. Source last updated: <span id="sourceUpdatedDate">__SRC__</span>; local catalogue sync: <span id="localUpdatedDate">__LOC__</span>.',
+          legalGdprTitle: "GDPR & privacy",
+          legalGdprBody: 'This site operates without advertising cookies or intrusive behavioral trackers. No sensitive personal data is collected for commercial purposes. Clicking through to an official venue or organizer website takes you outside <strong>tourisme.nvo987.eu</strong> to a third-party site governed by its own privacy policy. For GDPR requests or entry reports: <a href="mailto:nvo@nvo987.fr">nvo@nvo987.fr</a>.',
+          legalLiabilityTitle: "No official affiliation & disclaimer of liability",
+          legalLiabilityBody: '<strong>NVO987</strong> and the publishing association have <strong>no affiliation</strong>, mandate, institutional partnership, or official connection with the public bodies, local authorities, or tourism networks behind the open datasets, and this site carries no official endorsement. The association publishes open-licence data strictly for informational purposes and <strong>disclaims all liability</strong> regarding accuracy, completeness, travel schedules or conditions, venue changes, or external website content and availability.',
+          footerEyebrow: "Publishing & Art Direction",
+          footerBadgeTop: "GDPR · Open Licence 2.0",
+          footerBadgeBottom: "Independent Publication",
+          footerMailLabel: "Direct email",
+          footerWebLabel: "Digital ecosystem",
+          footerAnchorsLabel: "Sections",
+          footerAnchorCatalog: "Destinations in France",
+          footerAnchorLegal: "GDPR, Licence & Legal Notice"
+        }
+      };
+
+      const CATEGORY_EN = {
+        "experience culturelle": "Cultural experience",
+        "musée": "Museum",
+        "musee": "Museum",
+        "patrimoine culturel": "Cultural heritage",
+        "monument": "Monument",
+        "festival": "Festival",
+        "exposition": "Exhibition",
+        "parc et jardin": "Park & garden",
+        "nature": "Nature & outdoors",
+        "gastronomie": "Gastronomy",
+        "vignoble": "Vineyard & wine",
+        "spectacle": "Performing arts",
+        "événement": "Event",
+        "evenement": "Event"
+      };
+
+      const REGION_EN = {
+        "auvergne-rhone-alpes": "Auvergne-Rhône-Alpes",
+        "bourgogne-franche-comte": "Bourgogne-Franche-Comté",
+        "bretagne": "Brittany",
+        "centre-val de loire": "Centre-Val de Loire",
+        "corse": "Corsica",
+        "grand est": "Grand Est",
+        "hauts-de-france": "Hauts-de-France",
+        "ile-de-france": "Île-de-France",
+        "normandie": "Normandy",
+        "nouvelle-aquitaine": "Nouvelle-Aquitaine",
+        "occitanie": "Occitanie",
+        "pays de la loire": "Pays de la Loire",
+        "provence-alpes-cote d'azur": "Provence-Alpes-Côte d'Azur"
+      };
+
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const regionSelect = document.getElementById("regionSelect");
+      const categorySelect = document.getElementById("categorySelect");
+      const limitSelect = document.getElementById("limitSelect");
+      const grid = document.getElementById("travelGrid");
+      const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+
+      let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "fr";
+      let allItems = [];
+      let rawSourceDate = "";
+      let rawLocalDate = "";
+      let loadFailed = false;
+      let debounceTimer = null;
+
+      function normalize(str) {
+        return (str || "")
+          .toString()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function formatLocaleDate(isoStr, lang) {
+        const t = UI_TEXT[lang];
+        if (!isoStr) return t.notSpecified;
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString(lang === "en" ? "en-GB" : "fr-FR", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+      }
+
+      function translateCategory(val, lang) {
+        if (!val) return UI_TEXT[lang].defaultCategory;
+        if (lang !== "en") return val;
+        return CATEGORY_EN[normalize(val)] || val;
+      }
+
+      function translateRegion(val, lang) {
+        if (!val) return "";
+        if (lang !== "en") return val;
+        return REGION_EN[normalize(val)] || val;
+      }
+
+      function syncSelectOptions(selectEl, allLabel, items, getter, translator) {
+        const prevValue = selectEl.value;
+        const set = new Set();
+        items.forEach((item) => {
+          const raw = getter(item);
+          if (raw && String(raw).trim()) {
+            set.add(String(raw).trim());
+          }
+        });
+
+        selectEl.innerHTML = `<option value="">${allLabel}</option>`;
+        const sorted = Array.from(set).sort((a, b) =>
+          translator(a, currentLang).localeCompare(translator(b, currentLang), currentLang)
+        );
+
+        sorted.forEach((rawVal) => {
+          const opt = document.createElement("option");
+          opt.value = rawVal;
+          opt.textContent = translator(rawVal, currentLang);
+          selectEl.appendChild(opt);
+        });
+
+        if (prevValue && set.has(prevValue)) {
+          selectEl.value = prevValue;
+        }
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === "en" ? "en" : "fr";
+        localStorage.setItem(STORAGE_KEY, currentLang);
+        document.documentElement.lang = currentLang;
+
+        const t = UI_TEXT[currentLang];
+        document.title = t.docTitle;
+
+        langButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === currentLang);
+        });
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+
+        const srcText = formatLocaleDate(rawSourceDate, currentLang);
+        const locText = loadFailed
+          ? t.unavailable
+          : (rawLocalDate ? formatLocaleDate(rawLocalDate, currentLang) : t.loading);
+
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (t[key]) {
+            el.innerHTML = t[key]
+              .replace("__SRC__", srcText)
+              .replace("__LOC__", locText);
+          }
+        });
+
+        searchInput.placeholder = t.searchPlaceholder;
+        searchInput.setAttribute("aria-label", t.searchPlaceholder);
+
+        syncSelectOptions(
+          regionSelect,
+          t.allRegions,
+          allItems,
+          (x) => x.region,
+          translateRegion
+        );
+        syncSelectOptions(
+          categorySelect,
+          t.allCategories,
+          allItems,
+          (x) => x.category,
+          translateCategory
+        );
+
+        render();
+      }
+
+      function createCard(item) {
+        const t = UI_TEXT[currentLang];
+        const card = document.createElement("article");
+        card.className = "festival-card";
+
+        const badge = document.createElement("span");
+        badge.className = "card-discipline";
+        badge.textContent = translateCategory(item.category, currentLang);
+        card.appendChild(badge);
+
+        const title = document.createElement("h2");
+        title.className = "card-name";
+        title.textContent = item.title || "Destination";
+        card.appendChild(title);
+
+        const regionDisplay = translateRegion(item.region, currentLang);
+        const locParts = [
+          item.address_city,
+          item.department,
+          regionDisplay
+        ].filter((v) => v && String(v).trim());
+
+        if (locParts.length) {
+          const loc = document.createElement("p");
+          loc.className = "card-place";
+          loc.textContent = locParts.join(" · ");
+          card.appendChild(loc);
+        }
+
+        if (item.period && String(item.period).trim()) {
+          const period = document.createElement("p");
+          period.className = "card-season";
+          period.textContent = String(item.period).trim();
+          card.appendChild(period);
+        }
+
+        if (item.url && String(item.url).trim()) {
+          const link = document.createElement("a");
+          link.className = "card-link";
+          link.href = String(item.url).trim();
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.innerHTML = `<span>${t.siteOfficial}</span><span class="arrow" aria-hidden="true">&rarr;</span>`;
+          card.appendChild(link);
+        }
+
+        return card;
+      }
+
+      function render() {
+        const t = UI_TEXT[currentLang];
+        clearSearchBtn.style.display = searchInput.value.trim() ? "flex" : "none";
+
+        if (loadFailed) {
+          grid.innerHTML = `<div class="empty-panel">${t.loadError}</div>`;
+          return;
+        }
+
+        const tokens = normalize(searchInput.value).split(" ").filter(Boolean);
+        const selectedRegion = regionSelect.value;
+        const selectedCat = categorySelect.value;
+        const limitVal = limitSelect.value;
+
+        const filtered = allItems.filter((item) => {
+          if (selectedRegion && item.region !== selectedRegion) return false;
+          if (selectedCat && (item.category || "") !== selectedCat) return false;
+          if (!tokens.length) return true;
+
+          const hay = normalize([
+            item.title,
+            item.category,
+            translateCategory(item.category, "en"),
+            item.period,
+            item.address_city,
+            item.department,
+            item.region,
+            translateRegion(item.region, "en")
+          ].join(" "));
+
+          return tokens.every((tkn) => hay.includes(tkn));
+        });
+
+        const list = limitVal === "all"
+          ? filtered
+          : filtered.slice(0, parseInt(limitVal, 10));
+
+        grid.innerHTML = "";
+
+        if (!list.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-panel";
+          empty.textContent = t.emptyResults;
+          grid.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        list.forEach((item) => frag.appendChild(createCard(item)));
+        grid.appendChild(frag);
+      }
+
+      function scheduleRender() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(render, 80);
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.dataset.lang);
+        });
+      });
+
+      fetch("tourisme.json", { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then((data) => {
+          allItems = Array.isArray(data.records) ? data.records : [];
+          rawSourceDate = data.source_updated_at || "";
+          rawLocalDate = data.updated_at || "";
+          loadFailed = false;
+          applyLanguage(currentLang);
+        })
+        .catch(() => {
+          loadFailed = true;
+          applyLanguage(currentLang);
+        });
+
+      searchInput.addEventListener("input", scheduleRender);
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        render();
+        searchInput.focus();
+      });
+      regionSelect.addEventListener("change", render);
+      categorySelect.addEventListener("change", render);
+      limitSelect.addEventListener("change", render);
+
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
