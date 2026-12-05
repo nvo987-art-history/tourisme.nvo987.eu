@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T12:19:31Z",
+  "updated_at": "2026-12-05T12:28:04Z",
   "source_updated_at": "2026-12-05T04:10:31.618000+00:00",
   "source": "DATAtourisme : la plateforme nationale des données touristiques (data.gouv.fr / DATAtourisme, Licence Ouverte 2.0)",
   "records": [
@@ -128,6 +128,15 @@
       "department": null,
       "region": null,
       "url": "https://explore.doubs.fr/trek/266"
+    },
+    {
+      "title": "Alpages par les crêtes - n° 77",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Métabief",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3861"
     },
     {
       "title": "Architecture moderne et passé industriel",
@@ -380,15 +389,6 @@
       "department": null,
       "region": null,
       "url": "http://www.tourisme-hautecorreze.fr/"
-    },
-    {
-      "title": "Aventure cyclo entre vallées, lacs et canyons",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Ornans",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4297"
     },
     {
       "title": "Bac Navettes Cour-sur-Loire / Montlivault",
@@ -823,6 +823,15 @@
       "url": "http://www.captaindodouce.fr/"
     },
     {
+      "title": "Cascade de Vermondans - n° 44",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Pierrefontaine-les-Varans",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/4155"
+    },
+    {
       "title": "CASTELMAURE",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -974,6 +983,15 @@
       "department": null,
       "region": null,
       "url": "https://www.tourisme-saves.com/"
+    },
+    {
+      "title": "Chemin équestre des châteaux-forts 1",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#HorseTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Oberhaslach",
+      "department": null,
+      "region": null,
+      "url": "https://alsaceacheval.com/"
     },
     {
       "title": "Chez Michel ou la Tourbière - N° 95",
@@ -2407,6 +2425,15 @@
       "url": "https://www.europeanwaterways.com/fleet/renaissance/"
     },
     {
+      "title": "Crêtes franco-suisses - n° 35",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Montbenoît|25650",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/4029"
+    },
+    {
       "title": "CycloRoute71",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -3316,6 +3343,15 @@
       "url": "https://www.henson.fr/"
     },
     {
+      "title": "Espace Liberté : Fort des Rousses",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Les Rousses",
+      "department": null,
+      "region": null,
+      "url": "https://www.jura-outdoor.com/trek/1378"
+    },
+    {
       "title": "Espace liberté : Le Bas des Meures",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -3674,6 +3710,15 @@
       "department": null,
       "region": null,
       "url": "http://www.harasdusottier.fr/"
+    },
+    {
+      "title": "Hauts et Bas de Bretonvillers",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Bretonvillers",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/4154"
     },
     {
       "title": "Historial Jeanne d'Arc",
@@ -4063,6 +4108,15 @@
       "url": "https://www.jura-outdoor.com/trek/1369"
     },
     {
+      "title": "La Chapelle Saint-Romain - 3B",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Lavans-lès-Saint-Claude",
+      "department": null,
+      "region": null,
+      "url": "https://www.jura-outdoor.com/trek/1656"
+    },
+    {
       "title": "La Chevauchée de Guillaume / Etapes 3 et 4 : Ryes > Noyers-Bocage",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#HorseTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -4160,15 +4214,6 @@
       "department": null,
       "region": null,
       "url": "https://explore.doubs.fr/trek/3856"
-    },
-    {
-      "title": "La Côte du Fol - n° 106",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Vuillecin",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3933"
     },
     {
       "title": "La Dame Verte Bois de Poligny - 112B",
@@ -4414,6 +4459,15 @@
       "url": "https://www.aubrac-gorgesdutarn.com/"
     },
     {
+      "title": "La Meuthiarde - N°40",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Mouthe",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3915"
+    },
+    {
       "title": "La Montagne",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -4502,6 +4556,15 @@
       "department": null,
       "region": null,
       "url": "https://www.bienvenue-hautemarne.fr/"
+    },
+    {
+      "title": "La Roche d'Orvaz",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "La Pesse",
+      "department": null,
+      "region": null,
+      "url": "https://www.jura-outdoor.com/trek/1370"
     },
     {
       "title": "La Roche de la Joux - 14R",
@@ -4873,6 +4936,15 @@
       "url": "https://www.route-romane.com/"
     },
     {
+      "title": "La route équestre des vins",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#HorseTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Dinsheim-sur-Bruche",
+      "department": null,
+      "region": null,
+      "url": "https://alsaceacheval.com/"
+    },
+    {
       "title": "La routes des abbayes",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -4889,6 +4961,24 @@
       "department": null,
       "region": null,
       "url": "https://tourisme.brayeawy.fr/"
+    },
+    {
+      "title": "La Saône",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Corre",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/au-fil-des-canaux-et-rivieres/decouvrir-rivieres-canaux-bourgogne/sillonner-la-saone-en-bourgogne/sur-les-bords-de-la-saone-entre-vingeanne-et-val-de-saone/"
+    },
+    {
+      "title": "La Seille",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Louhans|71500",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/au-fil-des-canaux-et-rivieres/decouvrir-rivieres-canaux-bourgogne/24-48h-sur-la-seille/"
     },
     {
       "title": "La Seille - 4V",
@@ -5134,6 +5224,15 @@
       "url": "https://www.jura-outdoor.com/trek/1660"
     },
     {
+      "title": "La Violette n° 47",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Pierrefontaine-les-Varans",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/4100"
+    },
+    {
       "title": "La Voie Bleue en Bourgogne",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -5258,6 +5357,15 @@
       "department": null,
       "region": null,
       "url": "https://www.jura-outdoor.com/trek/1471"
+    },
+    {
+      "title": "Lac de Bouverans",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Bouverans",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/4324"
     },
     {
       "title": "Lac de Castelnau-Lassouts-Lous",
@@ -5395,6 +5503,15 @@
       "url": "https://www.tourisme-sancerre.com/"
     },
     {
+      "title": "Le Canal Latéral à la Loire",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Digoin",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgognefranchecomte.com/loueurs-de-bateaux-habitables/les-canalous-location-de-bateaux-habitables"
+    },
+    {
       "title": "LE CHEMIN DE DOMINIQUE DEPUIS MONTRÉAL",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -5492,6 +5609,15 @@
       "department": null,
       "region": null,
       "url": "http://www.hautpaysdopale.com/"
+    },
+    {
+      "title": "Le Crouzet - n° 59",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Le Crouzet",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3890"
     },
     {
       "title": "Le Crêt Joli - 8B",
@@ -5674,6 +5800,15 @@
       "url": "https://www.pnr-armorique.fr/destination-parc/vivez-lexperience-kalon-menez-are/"
     },
     {
+      "title": "Le Lernier - N° 63",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Chaux-Neuve",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3887"
+    },
+    {
       "title": "Le Lot de Saint-Laurent-d'Olt à Pomayrols (no kill)",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -5699,15 +5834,6 @@
       "department": null,
       "region": null,
       "url": "https://lemans.fr/"
-    },
-    {
-      "title": "Le Massif - n° 8",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Labergement-Sainte-Marie",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3857"
     },
     {
       "title": "Le Maury",
@@ -6052,6 +6178,15 @@
       "url": "https://www.ubaye.com/decouvrez/nos-incontournables/routes-touristiques/"
     },
     {
+      "title": "Le Tour du Plateau du Lizon - 18R",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Lavans-lès-Saint-Claude",
+      "department": null,
+      "region": null,
+      "url": "https://www.jura-outdoor.com/trek/1671"
+    },
+    {
       "title": "Le Tour du Premier Plateau, entre lacs et vignoble",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -6239,15 +6374,6 @@
       "department": null,
       "region": null,
       "url": "https://www.jura-outdoor.com/trek/1666"
-    },
-    {
-      "title": "Les Belles Seignes - n° 51A",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Noël-Cerneux",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4442"
     },
     {
       "title": "Les Cailleuses",
@@ -6727,6 +6853,15 @@
       "url": "http://www.ca2bm.fr/"
     },
     {
+      "title": "Les Meix - n° 76",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Rochejean",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3862"
+    },
+    {
       "title": "Les Monts",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -7058,6 +7193,15 @@
       "department": null,
       "region": null,
       "url": "https://www.aubrac-gorgesdutarn.com/"
+    },
+    {
+      "title": "Les écureuils",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Longchaumois",
+      "department": null,
+      "region": null,
+      "url": "https://www.jura-outdoor.com/trek/1553"
     },
     {
       "title": "Les écuries de Brial",
@@ -7519,6 +7663,15 @@
       "url": "https://www.jura-outdoor.com/trek/1288"
     },
     {
+      "title": "Mouthe - Saint Sorlin - n°13",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Mouthe",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/4013"
+    },
+    {
       "title": "Multi-activités Lajoux",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -7877,6 +8030,15 @@
       "department": null,
       "region": null,
       "url": "https://www.jura-outdoor.com/trek/1675"
+    },
+    {
+      "title": "Parcours B",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Foncine-le-Haut",
+      "department": null,
+      "region": null,
+      "url": "https://www.jura-outdoor.com/trek/1676"
     },
     {
       "title": "Parcours C",
@@ -9427,6 +9589,15 @@
       "url": "https://www.montagnes-du-jura.fr/le-patrimoine-dans-tous-ses-etats/tour-dhorizon-des-produits-du-terroir-regalez-vous/routes-gourmandes/au-fil-du-doubs/"
     },
     {
+      "title": "Route gourmande dans le Brionnais",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Digoin",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/le-brionnais/"
+    },
+    {
       "title": "Route gourmande dans le Charolais",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -9436,6 +9607,15 @@
       "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/charolais/"
     },
     {
+      "title": "Route gourmande dans le cœur de La Bourgogne",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Saulieu",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/route-saulieu-chalon/"
+    },
+    {
       "title": "Route gourmande dans le Doubs",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -9443,6 +9623,15 @@
       "department": null,
       "region": null,
       "url": "https://www.montagnes-du-jura.fr/le-patrimoine-dans-tous-ses-etats/tour-dhorizon-des-produits-du-terroir-regalez-vous/routes-gourmandes/doubs/"
+    },
+    {
+      "title": "Route gourmande dans le Morvan",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Chalon-sur-Saône",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/escapade-morvan/"
     },
     {
       "title": "Route gourmande dans le vignoble du Jura",
@@ -9461,6 +9650,15 @@
       "department": null,
       "region": null,
       "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/auxerrois/"
+    },
+    {
+      "title": "Route gourmande dans l’Auxois",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Dijon",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/auxois/"
     },
     {
       "title": "Route gourmande de Belfort à Fougerolles : le pays des 1000 étangs",
@@ -9499,6 +9697,24 @@
       "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/vignoble-nord/"
     },
     {
+      "title": "Route gourmande en Bourgogne du sud",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Beaune",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/route-gourmande-bourgogne-sud/"
+    },
+    {
+      "title": "Route gourmande en Bresse",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Tournus",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/route-bresse/"
+    },
+    {
       "title": "Route gourmande entre montagne et vignoble",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -9515,6 +9731,15 @@
       "department": null,
       "region": null,
       "url": "https://www.sortezchezvous.fr/vin-et-gastronomie/en-route-les-gourmands/dijon-belfort/"
+    },
+    {
+      "title": "Route gourmande sur les rives de l’Yonne",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Auxerre",
+      "department": null,
+      "region": null,
+      "url": "https://www.bourgogne-tourisme.com/decouvrir/gastronomie-et-produits-regionaux/12-routes-gourmandes/rives-yonne/"
     },
     {
       "title": "Route Historique des Châteaux d'Auvergne",
@@ -9758,15 +9983,6 @@
       "department": null,
       "region": null,
       "url": "http://www.canoesurlaleyre.com/"
-    },
-    {
-      "title": "Source du Doubs",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Mouthe",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4279"
     },
     {
       "title": "Sources de l'Allier (à cheval)",
@@ -10541,6 +10757,15 @@
       "department": null,
       "region": null,
       "url": "https://www.autun-tourisme.com/"
+    },
+    {
+      "title": "Tour du Bief de la Chaille - 15V",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Les Rousses",
+      "department": null,
+      "region": null,
+      "url": "https://www.jura-outdoor.com/trek/142"
     },
     {
       "title": "TOUR DU CANOURGUE",
