@@ -23,7 +23,7 @@
           <a href="#mentions-legales" data-i18n="navLegal">RGPD &amp; Licence</a>
           <a href="#contact" data-i18n="navContact">Contact</a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="fr">FR</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
@@ -242,6 +242,21 @@
         }
       };
 
+      const ONTOLOGY_LABELS = {
+        cyclingtour: { fr: "Cyclotourisme", en: "Cycling tour" },
+        walkingtour: { fr: "Randonnée pédestre", en: "Walking tour" },
+        tour: { fr: "Itinéraire & visite", en: "Tour & route" },
+        sportsandleisureplace: { fr: "Sport & loisirs", en: "Sports & leisure" },
+        culturalheritage: { fr: "Patrimoine culturel", en: "Cultural heritage" },
+        museum: { fr: "Musée", en: "Museum" },
+        pointofinterest: { fr: "Lieu d’intérêt", en: "Point of interest" },
+        placeofinterest: { fr: "Site touristique", en: "Tourist site" },
+        orderedlist: { fr: "Parcours", en: "Curated route" },
+        restaurant: { fr: "Gastronomie", en: "Dining" },
+        accommodation: { fr: "Hébergement", en: "Stay" },
+        event: { fr: "Événement", en: "Event" }
+      };
+
       const CATEGORY_EN = {
         "experience culturelle": "Cultural experience",
         "musée": "Museum",
@@ -281,6 +296,7 @@
       const categorySelect = document.getElementById("categorySelect");
       const limitSelect = document.getElementById("limitSelect");
       const grid = document.getElementById("travelGrid");
+      const langSwitch = document.getElementById("langSwitch");
       const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
 
       let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "fr";
@@ -300,6 +316,63 @@
           .trim();
       }
 
+      function cleanOntologyPart(rawPart, lang) {
+        const s = String(rawPart || "").trim();
+        if (!s) return "";
+        const hashIdx = s.lastIndexOf("#");
+        const token = hashIdx >= 0 ? s.slice(hashIdx + 1) : s;
+        const cleanToken = token.replace(/[^a-zA-Z0-9_-]/g, "");
+        const key = cleanToken.toLowerCase();
+
+        if (ONTOLOGY_LABELS[key]) {
+          return ONTOLOGY_LABELS[key][lang] || ONTOLOGY_LABELS[key].fr;
+        }
+
+        const spaced = cleanToken
+          .replace(/([a-z])([A-Z])/g, "$1 $2")
+          .replace(/[_-]+/g, " ")
+          .trim();
+
+        if (!spaced) return "";
+        return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+      }
+
+      function formatCategory(val, lang) {
+        if (!val) return UI_TEXT[lang].defaultCategory;
+        const str = String(val).trim();
+
+        if (str.includes("http") || str.includes("#") || str.includes("|")) {
+          const parts = str.split("|").map((p) => cleanOntologyPart(p, lang)).filter(Boolean);
+          const priorityOrder = ["Cycling tour", "Cyclotourisme", "Walking tour", "Randonnée pédestre", "Tour & route", "Itinéraire & visite", "Museum", "Musée", "Cultural heritage", "Patrimoine culturel", "Sports & leisure", "Sport & loisirs"];
+          for (const pLabel of priorityOrder) {
+            if (parts.includes(pLabel)) return pLabel;
+          }
+          const filtered = parts.filter((p) => !["Tourist site", "Site touristique", "Point of interest", "Lieu d’intérêt", "Curated route", "Parcours"].includes(p));
+          return filtered[0] || parts[0] || UI_TEXT[lang].defaultCategory;
+        }
+
+        if (lang !== "en") return str;
+        return CATEGORY_EN[normalize(str)] || str;
+      }
+
+      function formatCity(val) {
+        if (!val) return "";
+        const s = String(val).trim();
+        if (s.includes("#")) {
+          const parts = s.split("#").map((p) => p.trim()).filter(Boolean);
+          if (parts.length >= 2) {
+            return `${parts[1]} (${parts[0]})`;
+          }
+        }
+        return s;
+      }
+
+      function translateRegion(val, lang) {
+        if (!val) return "";
+        if (lang !== "en") return val;
+        return REGION_EN[normalize(val)] || val;
+      }
+
       function formatLocaleDate(isoStr, lang) {
         const t = UI_TEXT[lang];
         if (!isoStr) return t.notSpecified;
@@ -310,18 +383,6 @@
           month: "long",
           day: "numeric"
         });
-      }
-
-      function translateCategory(val, lang) {
-        if (!val) return UI_TEXT[lang].defaultCategory;
-        if (lang !== "en") return val;
-        return CATEGORY_EN[normalize(val)] || val;
-      }
-
-      function translateRegion(val, lang) {
-        if (!val) return "";
-        if (lang !== "en") return val;
-        return REGION_EN[normalize(val)] || val;
       }
 
       function syncSelectOptions(selectEl, allLabel, items, getter, translator) {
@@ -353,14 +414,18 @@
 
       function applyLanguage(lang) {
         currentLang = lang === "en" ? "en" : "fr";
-        localStorage.setItem(STORAGE_KEY, currentLang);
+        try {
+          localStorage.setItem(STORAGE_KEY, currentLang);
+        } catch (_) {}
         document.documentElement.lang = currentLang;
 
         const t = UI_TEXT[currentLang];
         document.title = t.docTitle;
 
         langButtons.forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.lang === currentLang);
+          const isActive = btn.dataset.lang === currentLang;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
         });
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -397,7 +462,7 @@
           t.allCategories,
           allItems,
           (x) => x.category,
-          translateCategory
+          formatCategory
         );
 
         render();
@@ -410,7 +475,7 @@
 
         const badge = document.createElement("span");
         badge.className = "card-discipline";
-        badge.textContent = translateCategory(item.category, currentLang);
+        badge.textContent = formatCategory(item.category, currentLang);
         card.appendChild(badge);
 
         const title = document.createElement("h2");
@@ -418,9 +483,10 @@
         title.textContent = item.title || "Destination";
         card.appendChild(title);
 
+        const cityDisplay = formatCity(item.address_city);
         const regionDisplay = translateRegion(item.region, currentLang);
         const locParts = [
-          item.address_city,
+          cityDisplay,
           item.department,
           regionDisplay
         ].filter((v) => v && String(v).trim());
@@ -474,8 +540,10 @@
           const hay = normalize([
             item.title,
             item.category,
-            translateCategory(item.category, "en"),
+            formatCategory(item.category, "fr"),
+            formatCategory(item.category, "en"),
             item.period,
+            formatCity(item.address_city),
             item.address_city,
             item.department,
             item.region,
@@ -509,11 +577,14 @@
         debounceTimer = setTimeout(render, 80);
       }
 
-      langButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyLanguage(btn.dataset.lang);
+      if (langSwitch) {
+        langSwitch.addEventListener("click", (e) => {
+          const btn = e.target.closest(".lang-btn");
+          if (btn && btn.dataset.lang) {
+            applyLanguage(btn.dataset.lang);
+          }
         });
-      });
+      }
 
       fetch("tourisme.json", { cache: "no-store" })
         .then((res) => {
