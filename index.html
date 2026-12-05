@@ -254,22 +254,19 @@
       };
 
       const ONTOLOGY_LABELS = {
-        cyclingtour: { fr: "Cyclotourisme", en: "Cycling tour" },
-        walkingtour: { fr: "Randonnée pédestre", en: "Walking tour" },
-        tour: { fr: "Itinéraire & visite", en: "Tour & route" },
-        sportsandleisureplace: { fr: "Sport & loisirs", en: "Sports & leisure" },
         culturalheritage: { fr: "Patrimoine culturel", en: "Cultural heritage" },
         museum: { fr: "Musée", en: "Museum" },
         pointofinterest: { fr: "Lieu d’intérêt", en: "Point of interest" },
         placeofinterest: { fr: "Site touristique", en: "Tourist site" },
-        orderedlist: { fr: "Parcours", en: "Curated route" },
         restaurant: { fr: "Gastronomie", en: "Dining" },
         accommodation: { fr: "Hébergement", en: "Stay" },
-        event: { fr: "Événement", en: "Event" }
+        event: { fr: "Événement", en: "Event" },
+        sportsandleisureplace: { fr: "Loisirs & culture", en: "Leisure & culture" }
       };
 
       const CATEGORY_EN = {
         "experience culturelle": "Cultural experience",
+        "musee de france": "Museum of France",
         "musée": "Museum",
         "musee": "Museum",
         "patrimoine culturel": "Cultural heritage",
@@ -337,8 +334,7 @@
 
       function getSafeExternalUrl(rawUrl) {
         const s = String(rawUrl || "").trim();
-        if (!s) return "";
-        if (!/^https?:\/\//i.test(s)) return "";
+        if (!s || !/^https?:\/\//i.test(s)) return "";
         const low = s.toLowerCase();
         if (BLOCKED_URL_PARTS.some((part) => low.includes(part))) {
           return "";
@@ -373,24 +369,24 @@
 
         if (str.includes("http") || str.includes("#") || str.includes("|")) {
           const parts = str.split("|").map((p) => cleanOntologyPart(p, lang)).filter(Boolean);
-          const priorityOrder = [
-            "Cycling tour", "Cyclotourisme",
-            "Walking tour", "Randonnée pédestre",
-            "Tour & route", "Itinéraire & visite",
+          const priority = [
             "Museum", "Musée",
             "Cultural heritage", "Patrimoine culturel",
-            "Sports & leisure", "Sport & loisirs"
+            "Dining", "Gastronomie",
+            "Stay", "Hébergement",
+            "Event", "Événement"
           ];
-          for (const pLabel of priorityOrder) {
+          for (const pLabel of priority) {
             if (parts.includes(pLabel)) return pLabel;
           }
           const generic = new Set([
             "Tourist site", "Site touristique",
             "Point of interest", "Lieu d’intérêt",
-            "Curated route", "Parcours"
+            "Curated route", "Parcours",
+            "Ordered list"
           ]);
           const filtered = parts.filter((p) => !generic.has(p));
-          return filtered[0] || parts[0] || UI_TEXT[lang].defaultCategory;
+          return filtered[0] || UI_TEXT[lang].defaultCategory;
         }
 
         if (lang !== "en") return str;
@@ -427,11 +423,41 @@
         });
       }
 
-      function syncSelectOptions(selectEl, allLabel, items, getter, translator) {
+      // Csoportosítjuk a kategóriákat a megjelenített címke alapján, hogy ne legyen duplikált opció
+      function syncCategoryOptions(selectEl, allLabel, items) {
+        const prevLabelNorm = selectEl.value;
+        const labelMap = new Map();
+
+        items.forEach((item) => {
+          const label = formatCategory(item.category, currentLang);
+          const key = normalize(label);
+          if (key && !labelMap.has(key)) {
+            labelMap.set(key, label);
+          }
+        });
+
+        selectEl.innerHTML = `<option value="">${allLabel}</option>`;
+        const sorted = Array.from(labelMap.entries()).sort((a, b) =>
+          a[1].localeCompare(b[1], currentLang)
+        );
+
+        sorted.forEach(([key, label]) => {
+          const opt = document.createElement("option");
+          opt.value = key;
+          opt.textContent = label;
+          selectEl.appendChild(opt);
+        });
+
+        if (prevLabelNorm && labelMap.has(prevLabelNorm)) {
+          selectEl.value = prevLabelNorm;
+        }
+      }
+
+      function syncRegionOptions(selectEl, allLabel, items) {
         const prevValue = selectEl.value;
         const set = new Set();
         items.forEach((item) => {
-          const raw = getter(item);
+          const raw = item.region;
           if (raw && String(raw).trim()) {
             set.add(String(raw).trim());
           }
@@ -439,13 +465,13 @@
 
         selectEl.innerHTML = `<option value="">${allLabel}</option>`;
         const sorted = Array.from(set).sort((a, b) =>
-          translator(a, currentLang).localeCompare(translator(b, currentLang), currentLang)
+          translateRegion(a, currentLang).localeCompare(translateRegion(b, currentLang), currentLang)
         );
 
         sorted.forEach((rawVal) => {
           const opt = document.createElement("option");
           opt.value = rawVal;
-          opt.textContent = translator(rawVal, currentLang);
+          opt.textContent = translateRegion(rawVal, currentLang);
           selectEl.appendChild(opt);
         });
 
@@ -455,13 +481,10 @@
       }
 
       function applyLanguage(lang) {
-        const nextLang = lang === "en" ? "en" : "fr";
-        currentLang = nextLang;
-
+        currentLang = lang === "en" ? "en" : "fr";
         try {
           localStorage.setItem(STORAGE_KEY, currentLang);
         } catch (_) {}
-
         document.documentElement.lang = currentLang;
 
         const t = UI_TEXT[currentLang];
@@ -495,20 +518,8 @@
         searchInput.placeholder = t.searchPlaceholder;
         searchInput.setAttribute("aria-label", t.searchPlaceholder);
 
-        syncSelectOptions(
-          regionSelect,
-          t.allRegions,
-          allItems,
-          (x) => x.region,
-          translateRegion
-        );
-        syncSelectOptions(
-          categorySelect,
-          t.allCategories,
-          allItems,
-          (x) => x.category,
-          formatCategory
-        );
+        syncRegionOptions(regionSelect, t.allRegions, allItems);
+        syncCategoryOptions(categorySelect, t.allCategories, allItems);
 
         render();
       }
@@ -575,12 +586,15 @@
 
         const tokens = normalize(searchInput.value).split(" ").filter(Boolean);
         const selectedRegion = regionSelect.value;
-        const selectedCat = categorySelect.value;
+        const selectedCatNorm = categorySelect.value;
         const limitVal = limitSelect.value;
 
         const filtered = allItems.filter((item) => {
           if (selectedRegion && item.region !== selectedRegion) return false;
-          if (selectedCat && (item.category || "") !== selectedCat) return false;
+          if (selectedCatNorm) {
+            const itemCatNorm = normalize(formatCategory(item.category, currentLang));
+            if (itemCatNorm !== selectedCatNorm) return false;
+          }
           if (!tokens.length) return true;
 
           const hay = normalize([
