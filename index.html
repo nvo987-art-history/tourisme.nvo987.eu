@@ -45,7 +45,7 @@
 
   <main class="container main-wrap">
 
-    <section id="catalogue" class="directory-section">
+    <div id="catalogue" class="directory-section">
       <div class="toolbar">
         <div class="search-field">
           <input
@@ -78,7 +78,7 @@
       </div>
 
       <div id="travelGrid" class="cards-grid"></div>
-    </section>
+    </div>
 
     <section id="mentions-legales" class="legal-block">
       <div class="legal-panel">
@@ -354,7 +354,6 @@
         let s = String(rawPart || "").trim();
         if (!s) return "";
 
-        // Ha schema.org vagy hasonló URL, csak a # vagy / utáni részt vesszük
         s = s.replace(/^https?:\/\/(www\.)?schema\.org[#/]?/i, "");
         const hashIdx = s.lastIndexOf("#");
         if (hashIdx >= 0) {
