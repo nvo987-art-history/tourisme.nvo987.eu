@@ -1,0 +1,425 @@
+name: Update Tourisme JSON (DATAtourisme)
+
+on:
+  schedule:
+    # Every Monday at 08:00 UTC
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tourisme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download, filter, clean and overwrite tourisme.json
+        run: |
+          python3 <<'PY'
+          import csv
+          import io
+          import json
+          import os
+          import re
+          import unicodedata
+          import urllib.error
+          import urllib.request
+          import zipfile
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+          from datetime import datetime, timezone
+
+          MAX_WORKERS = 24
+          TIMEOUT_SEC = 6
+          DEAD_STATUSES = {404, 410, 451, 500, 502, 503, 504}
+
+          NOW = datetime.now(timezone.utc)
+          CURRENT_YEAR = NOW.year
+          CURRENT_MONTH = NOW.month
+
+          MONTHS_FR = {
+              "janvier": 1, "janv": 1,
+              "fevrier": 2, "fevr": 2, "février": 2,
+              "mars": 3,
+              "avril": 4, "avr": 4,
+              "mai": 5,
+              "juin": 6,
+              "juillet": 7, "juil": 7,
+              "aout": 8, "août": 8,
+              "septembre": 9, "sept": 9,
+              "octobre": 10, "oct": 10,
+              "novembre": 11, "nov": 11,
+              "decembre": 12, "dec": 12, "décembre": 12,
+          }
+
+          SPAM_KEYWORDS = (
+              "casino",
+              "neosurf",
+              "bonus",
+              "dépôt minimum",
+              "depot minimum",
+              "jouer maintenant",
+              "machine à sous",
+              "machine a sous",
+              "poker",
+              "roulette",
+              "blackjack",
+              "free spins",
+              "paris sportifs",
+              "bookmaker",
+              "1xbet",
+              "amonbet",
+              "cashlib",
+              "tournois de machines",
+          )
+
+          def norm_key(k):
+              if not k:
+                  return ""
+              k = unicodedata.normalize("NFD", str(k))
+              k = "".join(ch for ch in k if unicodedata.category(ch) != "Mn")
+              return re.sub(r"[^a-z0-9]+", "_", k.lower()).strip("_")
+
+          def norm_text(s):
+              if not s:
+                  return ""
+              s = unicodedata.normalize("NFD", str(s))
+              s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+              return re.sub(r"\s+", " ", s.lower()).strip()
+
+          def find_value(norm_row, candidates):
+              for cand in candidates:
+                  if cand in norm_row and norm_row[cand] is not None:
+                      val = str(norm_row[cand]).strip()
+                      if val:
+                          return val
+              for key, val in norm_row.items():
+                  if val is None:
+                      continue
+                  for cand in candidates:
+                      if cand in key:
+                          sval = str(val).strip()
+                          if sval:
+                              return sval
+              return None
+
+          def is_expired_period(period_str):
+              if not period_str:
+                  return False
+              txt = norm_text(period_str)
+              if not txt:
+                  return False
+
+              years = [int(y) for y in re.findall(r"\b(20\d{2})\b", txt)]
+              if years and max(years) < CURRENT_YEAR:
+                  return True
+
+              found_months = []
+              for m_name, m_num in MONTHS_FR.items():
+                  if re.search(rf"\b{re.escape(m_name)}\b", txt):
+                      found_months.append(m_num)
+
+              has_season = bool(re.search(r"\b(printemps|ete|automne|hiver)\b", txt))
+              if found_months and (CURRENT_YEAR in years or not years) and not has_season:
+                  if max(found_months) < CURRENT_MONTH:
+                      return True
+
+              return False
+
+          def is_spam_page(html_text):
+              if not html_text:
+                  return False
+              low = html_text.lower()
+              hits = sum(1 for kw in SPAM_KEYWORDS if kw in low)
+              return hits >= 2
+
+          def clean_url(raw_url):
+              if not raw_url:
+                  return None
+              u = str(raw_url).strip()
+              if not u or u.lower() in {"nc", "n/a", "non", "aucun", "sans", "neant", "néant"}:
+                  return None
+              if not u.startswith(("http://", "https://")):
+                  u = "https://" + u
+              if "." not in u:
+                  return None
+              return u
+
+          def check_url_alive(url):
+              headers = {
+                  "User-Agent": "Mozilla/5.0 (compatible; NVO987TourismeChecker/1.0; +https://tourisme.nvo987.eu)",
+                  "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+              }
+              req_get = urllib.request.Request(url, headers=headers, method="GET")
+              try:
+                  with urllib.request.urlopen(req_get, timeout=TIMEOUT_SEC) as resp:
+                      code = getattr(resp, "status", None) or resp.getcode()
+                      if code in DEAD_STATUSES:
+                          return False
+                      body = resp.read(65536).decode("utf-8", errors="ignore")
+                      if is_spam_page(body):
+                          return False
+                      return True
+              except urllib.error.HTTPError as err:
+                  if err.code in DEAD_STATUSES:
+                      return False
+                  if err.code in {403, 405}:
+                      req_head = urllib.request.Request(url, headers=headers, method="HEAD")
+                      try:
+                          with urllib.request.urlopen(req_head, timeout=TIMEOUT_SEC) as resp:
+                              hcode = getattr(resp, "status", None) or resp.getcode()
+                              return hcode not in DEAD_STATUSES
+                      except urllib.error.HTTPError as herr:
+                          return herr.code not in DEAD_STATUSES
+                      except Exception:
+                          return True
+                  return True
+              except Exception:
+                  return False
+
+          def fetch_json(url):
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "Accept": "application/json",
+                      "User-Agent": "NVO987-tourisme-updater/1.0"
+                  }
+              )
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          def extract_rows_from_csv_text(text):
+              lines = [ln for ln in text.splitlines() if ln.strip()]
+              first_line = lines[0] if lines else ""
+              delimiter = ";" if first_line.count(";") >= first_line.count(",") else ","
+              reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+              return list(reader)
+
+          search_data = fetch_json("https://www.data.gouv.fr/api/1/datasets/?q=datatourisme&page_size=10")
+          datasets = search_data.get("data") or []
+
+          chosen_dataset = None
+          chosen_resource = None
+
+          for ds in datasets:
+              for res in ds.get("resources", []):
+                  fmt = (res.get("format") or "").lower()
+                  url = res.get("url") or ""
+                  if fmt == "csv" or url.lower().endswith(".csv"):
+                      chosen_dataset = ds
+                      chosen_resource = res
+                      break
+              if chosen_resource:
+                  break
+
+          if not chosen_resource:
+              for ds in datasets:
+                  for res in ds.get("resources", []):
+                      fmt = (res.get("format") or "").lower()
+                      url = res.get("url") or ""
+                      if fmt in {"json", "zip"} or url.lower().endswith((".json", ".zip")):
+                          chosen_dataset = ds
+                          chosen_resource = res
+                          break
+                  if chosen_resource:
+                      break
+
+          if not chosen_resource:
+              raise RuntimeError("Nem található letölthető erőforrás a DATAtourisme keresési találatok között.")
+
+          res_url = chosen_resource["url"]
+          res_fmt = (chosen_resource.get("format") or "").lower()
+          source_updated = (
+              chosen_resource.get("last_modified")
+              or chosen_dataset.get("last_modified")
+              or ""
+          )
+          source_title = chosen_dataset.get("title") or "DATAtourisme"
+
+          print(f"Dataset: {source_title}")
+          print(f"Resource: {res_url}")
+
+          dl_req = urllib.request.Request(
+              res_url,
+              headers={"User-Agent": "NVO987-tourisme-updater/1.0"}
+          )
+          with urllib.request.urlopen(dl_req, timeout=120) as resp:
+              raw_bytes = resp.read()
+
+          raw_rows = []
+          if res_url.lower().endswith(".zip") or res_fmt == "zip":
+              with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+                  for name in zf.namelist():
+                      if name.lower().endswith(".csv"):
+                          content = zf.read(name).decode("utf-8-sig", errors="replace")
+                          raw_rows.extend(extract_rows_from_csv_text(content))
+                          if len(raw_rows) >= 2500:
+                              break
+                      elif name.lower().endswith(".json"):
+                          data_obj = json.loads(zf.read(name).decode("utf-8", errors="replace"))
+                          if isinstance(data_obj, list):
+                              raw_rows.extend(data_obj[:2500])
+                          elif isinstance(data_obj, dict) and isinstance(data_obj.get("data"), list):
+                              raw_rows.extend(data_obj["data"][:2500])
+                          if len(raw_rows) >= 2500:
+                              break
+          elif res_url.lower().endswith(".json") or res_fmt == "json":
+              data_obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
+              if isinstance(data_obj, list):
+                  raw_rows = data_obj[:2500]
+              elif isinstance(data_obj, dict):
+                  for k in ("data", "results", "records", "items"):
+                      if isinstance(data_obj.get(k), list):
+                          raw_rows = data_obj[k][:2500]
+                          break
+          else:
+              text = raw_bytes.decode("utf-8-sig", errors="replace")
+              raw_rows = extract_rows_from_csv_text(text)[:2500]
+
+          candidates = []
+          seen_keys = set()
+          skipped_no_url = 0
+          skipped_expired = 0
+          skipped_duplicate = 0
+
+          for row in raw_rows:
+              if not isinstance(row, dict):
+                  continue
+              norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
+
+              title = find_value(norm_row, [
+                  "nom_du_offre",
+                  "nom_de_l_offre",
+                  "nom",
+                  "label",
+                  "titre",
+                  "title"
+              ])
+              if not title:
+                  continue
+
+              period = find_value(norm_row, [
+                  "date_de_fin",
+                  "dates",
+                  "periode",
+                  "horaires",
+                  "ouverture"
+              ])
+
+              if is_expired_period(period):
+                  skipped_expired += 1
+                  continue
+
+              site_url = clean_url(find_value(norm_row, [
+                  "site_web",
+                  "site_internet",
+                  "url",
+                  "website",
+                  "has_contact"
+              ]))
+              if not site_url:
+                  skipped_no_url += 1
+                  continue
+
+              category = find_value(norm_row, [
+                  "categories",
+                  "categorie",
+                  "type",
+                  "classe",
+                  "discipline"
+              ])
+              city = find_value(norm_row, [
+                  "commune",
+                  "ville",
+                  "city",
+                  "localite"
+              ])
+              department = find_value(norm_row, [
+                  "departement",
+                  "department"
+              ])
+              region = find_value(norm_row, [
+                  "region"
+              ])
+
+              dedup_key = (norm_text(title), norm_text(city), site_url.lower().rstrip("/"))
+              if dedup_key in seen_keys:
+                  skipped_duplicate += 1
+                  continue
+              seen_keys.add(dedup_key)
+
+              candidates.append({
+                  "title": title,
+                  "category": category or "Expérience culturelle",
+                  "period": period,
+                  "address_city": city,
+                  "department": department,
+                  "region": region,
+                  "url": site_url
+              })
+
+          print(f"Checking {len(candidates)} candidate URLs...")
+          alive_map = {}
+          unique_urls = sorted({item["url"] for item in candidates[:800]})
+          candidate_slice = [c for c in candidates if c["url"] in set(unique_urls)]
+
+          with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+              future_to_url = {executor.submit(check_url_alive, u): u for u in unique_urls}
+              for future in as_completed(future_to_url):
+                  u = future_to_url[future]
+                  try:
+                      alive_map[u] = bool(future.result())
+                  except Exception:
+                      alive_map[u] = False
+
+          all_records = [item for item in candidate_slice if alive_map.get(item["url"])]
+          all_records.sort(key=lambda x: x["title"].lower())
+          skipped_dead_or_spam = len(candidate_slice) - len(all_records)
+
+          if not all_records:
+              raise RuntimeError("0 élő és tiszta rekord maradt az ellenőrzés után.")
+
+          if os.path.exists("tourisme.json"):
+              os.remove("tourisme.json")
+
+          output = {
+              "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source_updated_at": source_updated,
+              "source": f"{source_title} (data.gouv.fr / DATAtourisme, Licence Ouverte 2.0)",
+              "records": all_records
+          }
+
+          with open("tourisme.json", "w", encoding="utf-8") as f:
+              json.dump(output, f, ensure_ascii=False, indent=2)
+
+          print(
+              f"Finished. Saved: {len(all_records)}, "
+              f"skipped (expired): {skipped_expired}, "
+              f"skipped (duplicate): {skipped_duplicate}, "
+              f"skipped (no url): {skipped_no_url}, "
+              f"skipped (dead/spam url): {skipped_dead_or_spam}"
+          )
+          PY
+
+      - name: Validate JSON
+        run: |
+          python3 -m json.tool tourisme.json > /dev/null
+          echo "tourisme.json is valid JSON."
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+          git add tourisme.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Auto-update tourisme.json (tourisme.nvo987.eu)"
+            git pull --rebase --autostash origin main
+            git push
+          fi
