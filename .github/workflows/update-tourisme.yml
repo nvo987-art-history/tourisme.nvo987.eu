@@ -1,4 +1,4 @@
-name: Update Tourisme JSON (Culture & International Tourism)
+name: Update Tourisme JSON (International Tourists)
 
 on:
   schedule:
@@ -17,7 +17,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch curated cultural & international tourism datasets and overwrite tourisme.json
+      - name: Fetch open cultural & tourism data for international tourists and overwrite tourisme.json
         run: |
           python3 <<'PY'
           import csv
@@ -28,27 +28,95 @@ jobs:
           import unicodedata
           import urllib.error
           import urllib.request
+          import zipfile
           from concurrent.futures import ThreadPoolExecutor, as_completed
           from datetime import datetime, timezone
 
-          MAX_WORKERS = 24
+          MAX_WORKERS = 32
           TIMEOUT_SEC = 6
           DEAD_STATUSES = {404, 410, 451, 500, 502, 503, 504}
-          MAX_URL_CHECKS = 900
+          MAX_SCAN_ROWS = 30000
+          MAX_URL_CHECKS = 2000
 
-          # Hivatalos Ministère de la Culture / data.gouv.fr keresések kiemelt nemzetközi kulturális látnivalókhoz
-          DATASET_QUERIES = [
-              ("Musée de France", "liste-et-localisation-des-musees-de-france"),
-              ("Jardin remarquable", "liste-des-jardins-remarquables"),
-              ("Patrimoine & Culture", "datatourisme patrimoine culturel"),
-              ("Festival & Événement", "panorama-des-festivals"),
-          ]
+          NOW = datetime.now(timezone.utc)
+          CURRENT_YEAR = NOW.year
+          CURRENT_MONTH = NOW.month
 
-          # Szigorúan kizárandó helyi túraútvonalak, kerékpárutak, adminisztratív tételek
-          EXCLUDE_KEYWORDS = (
+          MONTHS_FR = {
+              "janvier": 1, "janv": 1,
+              "fevrier": 2, "fevr": 2, "février": 2,
+              "mars": 3,
+              "avril": 4, "avr": 4,
+              "mai": 5,
+              "juin": 6,
+              "juillet": 7, "juil": 7,
+              "aout": 8, "août": 8,
+              "septembre": 9, "sept": 9,
+              "octobre": 10, "oct": 10,
+              "novembre": 11, "nov": 11,
+              "decembre": 12, "dec": 12, "décembre": 12,
+          }
+
+          # Külföldi turisták számára releváns turisztikai és kulturális jelek
+          TOURIST_SIGNALS = (
+              "international",
+              "foreign",
+              "tourist",
+              "tourists",
+              "tourisme",
+              "visitor",
+              "visitors",
+              "english",
+              "anglais",
+              "multilingual",
+              "unesco",
+              "world heritage",
+              "patrimoine",
+              "musee",
+              "musée",
+              "museum",
+              "monument",
+              "chateau",
+              "château",
+              "cathedrale",
+              "cathédrale",
+              "abbaye",
+              "festival",
+              "exposition",
+              "exhibition",
+              "gastronomie",
+              "vignoble",
+              "wine",
+              "jardin",
+              "garden",
+              "parc",
+              "plage",
+              "beach",
+              "littoral",
+              "cote",
+              "côte",
+              "montagne",
+              "alpes",
+              "pyrenees",
+              "loire",
+              "provence",
+              "normandie",
+              "bretagne",
+              "alsace",
+              "bordeaux",
+              "paris",
+              "nice",
+              "lyon",
+              "marseille",
+          )
+
+          # Kizárandó túraútvonalak, kerékpáros körutak, helyi/adminisztratív zaj
+          EXCLUDE_SIGNALS = (
               "boucle",
               "cycling",
               "cyclotourisme",
+              "cyclingtour",
+              "walkingtour",
               "velo",
               "vélo",
               "vtt",
@@ -57,26 +125,34 @@ jobs:
               "sentier",
               "itineraire",
               "itinéraire",
-              "walkingtour",
-              "cyclingtour",
               "pedestre",
               "pédestre",
               "reserve aux habitants",
               "réservé aux habitants",
+              "habitants de la commune",
               "scolaire",
+              "scolaires",
               "eleves",
               "élèves",
+              "etudiants",
+              "étudiants",
               "conseil municipal",
+              "mairie",
+              "permanence",
               "dechetterie",
+              "déchetterie",
+              "collecte des dechets",
               "cantine",
+              "creche",
+              "crèche",
               "ehpad",
+              "recrutement",
           )
 
           BLOCKED_URL_FRAGMENTS = (
               "datatourisme.fr",
               "datatourisme.gouv.fr",
               "data.gouv.fr",
-              "culture.gouv.fr/nous-contacter",
               "schema.org",
               "w3.org",
               "purl.org",
@@ -93,6 +169,7 @@ jobs:
               "depot minimum",
               "jouer maintenant",
               "machine à sous",
+              "machine a sous",
               "poker",
               "roulette",
               "blackjack",
@@ -102,6 +179,7 @@ jobs:
               "1xbet",
               "amonbet",
               "cashlib",
+              "tournois de machines",
           )
 
           def norm_key(k):
@@ -163,22 +241,21 @@ jobs:
                   "site_internet",
                   "website",
                   "homepage",
+                  "has_contact",
+                  "contact",
                   "web",
                   "lien",
               )
-              for cand in priority_keys:
-                  for key, val in norm_row.items():
-                      if not val:
-                          continue
-                      if cand in key and not any(bad in key for bad in ("uri", "categorie", "type", "classe", "ontolog", "schema", "data_gouv")):
-                          cleaned = clean_external_url(val)
-                          if cleaned:
-                              return cleaned
+              for key, val in norm_row.items():
+                  if not val:
+                      continue
+                  if any(pk in key for pk in priority_keys) and not any(
+                      bad in key for bad in ("uri", "categorie", "type", "classe", "ontolog", "schema", "data_gouv")
+                  ):
+                      cleaned = clean_external_url(val)
+                      if cleaned:
+                          return cleaned
               return None
-
-          def is_excluded_item(title, category):
-              combined = norm_text(f"{title} {category}")
-              return any(bad in combined for bad in EXCLUDE_KEYWORDS)
 
           def clean_city(raw_city):
               if not raw_city:
@@ -189,6 +266,52 @@ jobs:
                   if len(parts) >= 2:
                       return parts[1]
               return s
+
+          def is_for_international_tourists(title, category, city, department, region, extra_text=""):
+              combined = norm_text(" ".join([
+                  title or "",
+                  category or "",
+                  city or "",
+                  department or "",
+                  region or "",
+                  extra_text or "",
+              ]))
+              if not combined or len(title.strip()) < 2:
+                  return False
+
+              if any(bad in combined for bad in EXCLUDE_SIGNALS):
+                  return False
+
+              if any(sig in combined for sig in TOURIST_SIGNALS):
+                  return True
+
+              if city and (region or department) and category:
+                  return True
+
+              return False
+
+          def is_expired_period(period_str):
+              if not period_str:
+                  return False
+              txt = norm_text(period_str)
+              if not txt:
+                  return False
+
+              years = [int(y) for y in re.findall(r"\b(20\d{2})\b", txt)]
+              if years and max(years) < CURRENT_YEAR:
+                  return True
+
+              found_months = []
+              for m_name, m_num in MONTHS_FR.items():
+                  if re.search(rf"\b{re.escape(m_name)}\b", txt):
+                      found_months.append(m_num)
+
+              has_season = bool(re.search(r"\b(printemps|ete|automne|hiver)\b", txt))
+              if found_months and (CURRENT_YEAR in years or not years) and not has_season:
+                  if max(found_months) < CURRENT_MONTH:
+                      return True
+
+              return False
 
           def is_spam_page(html_text):
               if not html_text:
@@ -244,13 +367,8 @@ jobs:
               with urllib.request.urlopen(req, timeout=60) as resp:
                   return json.loads(resp.read().decode("utf-8"))
 
-          def fetch_csv_rows(csv_url, limit=4000):
-              req = urllib.request.Request(
-                  csv_url,
-                  headers={"User-Agent": "NVO987-tourisme-updater/1.0"}
-              )
-              with urllib.request.urlopen(req, timeout=90) as resp:
-                  text = resp.read().decode("utf-8-sig", errors="replace")
+          def parse_csv_bytes(raw_bytes, limit=MAX_SCAN_ROWS):
+              text = raw_bytes.decode("utf-8-sig", errors="replace")
               lines = [ln for ln in text.splitlines() if ln.strip()]
               first_line = lines[0] if lines else ""
               delimiter = ";" if first_line.count(";") >= first_line.count(",") else ","
@@ -262,127 +380,162 @@ jobs:
                   out.append(r)
               return out
 
+          def parse_json_bytes(raw_bytes, limit=MAX_SCAN_ROWS):
+              obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
+              if isinstance(obj, list):
+                  return obj[:limit]
+              if isinstance(obj, dict):
+                  for k in ("data", "results", "records", "items"):
+                      if isinstance(obj.get(k), list):
+                          return obj[k][:limit]
+              return []
+
+          search_data = fetch_json("https://www.data.gouv.fr/api/1/datasets/?q=datatourisme&page_size=10")
+          datasets = search_data.get("data") or []
+
+          chosen_dataset = None
+          chosen_resource = None
+
+          for ds in datasets:
+              for res in ds.get("resources", []):
+                  fmt = (res.get("format") or "").lower()
+                  rurl = (res.get("url") or "").strip()
+                  if not rurl:
+                      continue
+                  if fmt in {"csv", "json", "zip"} or rurl.lower().endswith((".csv", ".json", ".zip")):
+                      chosen_dataset = ds
+                      chosen_resource = res
+                      break
+              if chosen_resource:
+                  break
+
+          if not chosen_resource:
+              raise RuntimeError("Nem található letölthető erőforrás a DATAtourisme adatkészletek között.")
+
+          res_url = chosen_resource["url"]
+          res_fmt = (chosen_resource.get("format") or "").lower()
+          source_updated = (
+              chosen_resource.get("last_modified")
+              or chosen_dataset.get("last_modified")
+              or ""
+          )
+          source_title = chosen_dataset.get("title") or "DATAtourisme"
+
+          print(f"Dataset: {source_title}")
+          print(f"Resource: {res_url}")
+
+          dl_req = urllib.request.Request(
+              res_url,
+              headers={"User-Agent": "NVO987-tourisme-updater/1.0"}
+          )
+          with urllib.request.urlopen(dl_req, timeout=120) as resp:
+              raw_bytes = resp.read()
+
+          raw_rows = []
+          low_u = res_url.lower()
+          if res_fmt == "zip" or low_u.endswith(".zip"):
+              with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+                  for name in zf.namelist():
+                      if name.lower().endswith(".csv"):
+                          raw_rows.extend(parse_csv_bytes(zf.read(name), MAX_SCAN_ROWS - len(raw_rows)))
+                          if len(raw_rows) >= MAX_SCAN_ROWS:
+                              break
+                      elif name.lower().endswith(".json"):
+                          raw_rows.extend(parse_json_bytes(zf.read(name), MAX_SCAN_ROWS - len(raw_rows)))
+                          if len(raw_rows) >= MAX_SCAN_ROWS:
+                              break
+          elif res_fmt == "json" or low_u.endswith(".json"):
+              raw_rows = parse_json_bytes(raw_bytes, MAX_SCAN_ROWS)
+          else:
+              raw_rows = parse_csv_bytes(raw_bytes, MAX_SCAN_ROWS)
+
           candidates = []
           seen_keys = set()
-          latest_source_updated = ""
+          skipped_no_url = 0
+          skipped_expired = 0
+          skipped_duplicate = 0
+          skipped_non_tourist = 0
 
-          for default_cat, query in DATASET_QUERIES:
-              try:
-                  search_url = f"https://www.data.gouv.fr/api/1/datasets/?q={urllib.request.quote(query)}&page_size=5"
-                  search_data = fetch_json(search_url)
-                  datasets = search_data.get("data") or []
-              except Exception as e:
-                  print(f"Search error for {query}: {e}")
+          for row in raw_rows:
+              if not isinstance(row, dict):
+                  continue
+              norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
+
+              title = find_value(norm_row, [
+                  "nom_du_offre",
+                  "nom_de_l_offre",
+                  "nom",
+                  "label",
+                  "titre",
+                  "title"
+              ])
+              if not title:
                   continue
 
-              chosen_res = None
-              chosen_ds = None
-              for ds in datasets:
-                  for res in ds.get("resources", []):
-                      fmt = (res.get("format") or "").lower()
-                      rurl = (res.get("url") or "").lower()
-                      if (fmt == "csv" or rurl.endswith(".csv")) and "tour.csv" not in rurl:
-                          chosen_ds = ds
-                          chosen_res = res
-                          break
-                  if chosen_res:
-                      break
-
-              if not chosen_res:
-                  print(f"No suitable CSV for query: {query}")
+              period = find_value(norm_row, [
+                  "date_de_fin",
+                  "dates",
+                  "periode",
+                  "horaires",
+                  "ouverture"
+              ])
+              if is_expired_period(period):
+                  skipped_expired += 1
                   continue
 
-              res_url = chosen_res["url"]
-              mod = chosen_res.get("last_modified") or chosen_ds.get("last_modified") or ""
-              if mod > latest_source_updated:
-                  latest_source_updated = mod
+              category = find_value(norm_row, [
+                  "categories",
+                  "categorie",
+                  "type",
+                  "classe",
+                  "discipline"
+              ])
+              city = clean_city(find_value(norm_row, [
+                  "commune",
+                  "ville",
+                  "city",
+                  "localite"
+              ]))
+              department = find_value(norm_row, [
+                  "departement",
+                  "department"
+              ])
+              region = find_value(norm_row, [
+                  "region"
+              ])
+              extra_desc = find_value(norm_row, [
+                  "description",
+                  "langues",
+                  "accueil",
+                  "public"
+              ]) or ""
 
-              print(f"[{default_cat}] Downloading: {chosen_ds.get('title')} -> {res_url}")
-              try:
-                  rows = fetch_csv_rows(res_url, limit=4000)
-              except Exception as e:
-                  print(f"Download error for {res_url}: {e}")
+              if not is_for_international_tourists(title, category, city, department, region, extra_desc):
+                  skipped_non_tourist += 1
                   continue
 
-              added_for_ds = 0
-              for row in rows:
-                  if not isinstance(row, dict):
-                      continue
-                  norm_row = {norm_key(k): v for k, v in row.items() if k is not None}
+              site_url = extract_real_website(norm_row)
+              if not site_url:
+                  skipped_no_url += 1
+                  continue
 
-                  title = find_value(norm_row, [
-                      "nom_officiel",
-                      "nom_du_musee",
-                      "nom_du_jardin",
-                      "nom_de_la_manifestation",
-                      "nom_du_offre",
-                      "nom_de_l_offre",
-                      "nom",
-                      "titre",
-                      "title",
-                      "label",
-                  ])
-                  if not title:
-                      continue
+              dedup_key = (norm_text(title), norm_text(city), site_url.lower().rstrip("/"))
+              if dedup_key in seen_keys:
+                  skipped_duplicate += 1
+                  continue
+              seen_keys.add(dedup_key)
 
-                  raw_cat = find_value(norm_row, [
-                      "domaine_thematique",
-                      "discipline",
-                      "type",
-                      "categorie",
-                  ])
-                  category = default_cat
-                  if raw_cat and "http" not in raw_cat and "#" not in raw_cat and len(raw_cat) < 55:
-                      category = raw_cat
+              candidates.append({
+                  "title": title,
+                  "category": category or "Expérience touristique",
+                  "period": period,
+                  "address_city": city,
+                  "department": department,
+                  "region": region,
+                  "url": site_url
+              })
 
-                  if is_excluded_item(title, category):
-                      continue
-
-                  site_url = extract_real_website(norm_row)
-                  if not site_url:
-                      continue
-
-                  city = clean_city(find_value(norm_row, [
-                      "commune",
-                      "ville",
-                      "city",
-                      "localite",
-                  ]))
-                  department = find_value(norm_row, [
-                      "departement",
-                      "department",
-                  ])
-                  region = find_value(norm_row, [
-                      "region",
-                  ])
-                  period = find_value(norm_row, [
-                      "periode",
-                      "dates",
-                      "date_de_fin",
-                      "ouverture",
-                  ])
-
-                  dedup_key = (norm_text(title), norm_text(city), site_url.lower().rstrip("/"))
-                  if dedup_key in seen_keys:
-                      continue
-                  seen_keys.add(dedup_key)
-
-                  candidates.append({
-                      "title": title,
-                      "category": category,
-                      "period": period,
-                      "address_city": city,
-                      "department": department,
-                      "region": region,
-                      "url": site_url,
-                  })
-                  added_for_ds += 1
-                  if added_for_ds >= 250:
-                      break
-
-              print(f"[{default_cat}] Collected {added_for_ds} candidates with real URLs.")
-
-          print(f"Total candidates before URL check: {len(candidates)}")
+          print(f"Checking up to {MAX_URL_CHECKS} candidate URLs out of {len(candidates)}...")
           unique_urls = sorted({item["url"] for item in candidates[:MAX_URL_CHECKS]})
           candidate_slice = [c for c in candidates if c["url"] in set(unique_urls)]
           alive_map = {}
@@ -398,24 +551,32 @@ jobs:
 
           all_records = [item for item in candidate_slice if alive_map.get(item["url"])]
           all_records.sort(key=lambda x: x["title"].lower())
+          skipped_dead_or_spam = len(candidate_slice) - len(all_records)
 
           if not all_records:
-              raise RuntimeError("0 élő és tiszta rekord maradt az ellenőrzés után.")
+              raise RuntimeError("0 élő és tiszta nemzetközi turisztikai rekord maradt az ellenőrzés után.")
 
           if os.path.exists("tourisme.json"):
               os.remove("tourisme.json")
 
           output = {
               "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "source_updated_at": latest_source_updated,
-              "source": "Ministère de la Culture & DATAtourisme (data.gouv.fr, Licence Ouverte 2.0)",
+              "source_updated_at": source_updated,
+              "source": f"{source_title} (data.gouv.fr / DATAtourisme, Licence Ouverte 2.0)",
               "records": all_records
           }
 
           with open("tourisme.json", "w", encoding="utf-8") as f:
               json.dump(output, f, ensure_ascii=False, indent=2)
 
-          print(f"Finished. Saved {len(all_records)} verified cultural & tourism records.")
+          print(
+              f"Finished. Saved: {len(all_records)}, "
+              f"skipped (non-tourist): {skipped_non_tourist}, "
+              f"skipped (expired): {skipped_expired}, "
+              f"skipped (duplicate): {skipped_duplicate}, "
+              f"skipped (no url): {skipped_no_url}, "
+              f"skipped (dead/spam url): {skipped_dead_or_spam}"
+          )
           PY
 
       - name: Validate JSON
@@ -433,7 +594,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update tourisme.json (verified cultural & tourism sites)"
+            git commit -m "Auto-update tourisme.json (international tourists, no artificial cap)"
             git pull --rebase --autostash origin main
             git push
           fi
