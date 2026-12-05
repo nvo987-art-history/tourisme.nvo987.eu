@@ -35,7 +35,7 @@ jobs:
           MAX_WORKERS = 24
           TIMEOUT_SEC = 6
           DEAD_STATUSES = {404, 410, 451, 500, 502, 503, 504}
-          MAX_SCAN_ROWS = 20000
+          MAX_SCAN_ROWS = 25000
           MAX_URL_CHECKS = 800
 
           NOW = datetime.now(timezone.utc)
@@ -57,7 +57,6 @@ jobs:
               "decembre": 12, "dec": 12, "décembre": 12,
           }
 
-          # Kifejezetten külföldi / nemzetközi utazói relevanciára utaló kulcsszavak
           INTERNATIONAL_TOURIST_SIGNALS = (
               "international",
               "foreign",
@@ -105,9 +104,13 @@ jobs:
               "mont-saint-michel",
               "versailles",
               "louvre",
+              "rando",
+              "velo",
+              "vélo",
+              "cycling",
+              "hiking",
           )
 
-          # Kizárandó belföldi / helyi / adminisztratív / nem külföldi jellegű kulcsszavak
           EXCLUDE_NON_TOURIST_SIGNALS = (
               "reserve aux habitants",
               "réservé aux habitants",
@@ -155,6 +158,17 @@ jobs:
               "tournois de machines",
           )
 
+          BLOCKED_URL_FRAGMENTS = (
+              "datatourisme.fr",
+              "datatourisme.gouv.fr",
+              "data.gouv.fr",
+              "schema.org",
+              "w3.org",
+              "purl.org",
+              "/ontology",
+              "/describe",
+          )
+
           def norm_key(k):
               if not k:
                   return ""
@@ -185,6 +199,48 @@ jobs:
                               return sval
               return None
 
+          def is_blocked_url(url):
+              low = (url or "").lower()
+              return any(frag in low for frag in BLOCKED_URL_FRAGMENTS)
+
+          def clean_external_url(raw_url):
+              if not raw_url:
+                  return None
+              match = re.search(r"https?://[^\s,;\"'<>|]+", str(raw_url))
+              candidate = match.group(0).rstrip(".,;)") if match else str(raw_url).strip()
+              if not candidate or candidate.lower() in {"nc", "n/a", "non", "aucun", "sans", "neant", "néant"}:
+                  return None
+              if "@" in candidate and not candidate.startswith("http"):
+                  return None
+              if not candidate.startswith(("http://", "https://")):
+                  candidate = "https://" + candidate
+              if "." not in candidate or " " in candidate:
+                  return None
+              if is_blocked_url(candidate):
+                  return None
+              return candidate
+
+          def extract_real_website(norm_row):
+              priority_keys = (
+                  "site_web",
+                  "site_internet",
+                  "website",
+                  "homepage",
+                  "has_contact",
+                  "contact",
+                  "web",
+                  "url",
+                  "lien",
+              )
+              for key, val in norm_row.items():
+                  if not val:
+                      continue
+                  if any(pk in key for pk in priority_keys) and not any(bad in key for bad in ("uri", "categorie", "type", "classe", "ontolog", "schema")):
+                      cleaned = clean_external_url(val)
+                      if cleaned:
+                          return cleaned
+              return None
+
           def is_for_foreign_tourists(title, category, city, department, region, extra_text=""):
               combined = norm_text(" ".join([
                   title or "",
@@ -200,11 +256,9 @@ jobs:
               if any(bad in combined for bad in EXCLUDE_NON_TOURIST_SIGNALS):
                   return False
 
-              # Ha van nemzetközi/turisztikai jelzés, elfogadjuk
               if any(sig in combined for sig in INTERNATIONAL_TOURIST_SIGNALS):
                   return True
 
-              # Ha legalább város + régió kitöltött és van konkrét turisztikai kategória, azt is mérlegeljük
               if city and region and category and norm_text(category) not in {"autre", "divers", "non renseigne", "non renseigné"}:
                   return True
 
@@ -240,57 +294,9 @@ jobs:
               hits = sum(1 for kw in SPAM_KEYWORDS if kw in low)
               return hits >= 2
 
-          def clean_url(raw_url):
-              if not raw_url:
-                  return None
-              u = str(raw_url).strip()
-              if not u or u.lower() in {"nc", "n/a", "non", "aucun", "sans", "neant", "néant"}:
-                  return None
-              if "@" in u and not u.startswith("http"):
-                  return None
-              if not u.startswith(("http://", "https://")):
-                  u = "https://" + u
-              if "." not in u or " " in u:
-                  return None
-              return u
-
-          def extract_any_external_url(norm_row):
-              targeted = find_value(norm_row, [
-                  "site_web",
-                  "site_internet",
-                  "website",
-                  "url",
-                  "homepage",
-                  "contact",
-                  "web",
-                  "lien",
-              ])
-              if targeted:
-                  m = re.search(r"https?://[^\s,;\"'<>|]+", targeted)
-                  if m:
-                      u = m.group(0).rstrip(".,;)")
-                      if "datatourisme.gouv.fr" not in u and "data.gouv.fr" not in u:
-                          return u
-                  cleaned = clean_url(targeted)
-                  if cleaned:
-                      return cleaned
-
-              for key, val in norm_row.items():
-                  if not val or "uri" in key or key == "id":
-                      continue
-                  m = re.search(r"https?://[^\s,;\"'<>|]+", str(val))
-                  if m:
-                      u = m.group(0).rstrip(".,;)")
-                      if (
-                          "datatourisme.gouv.fr" not in u
-                          and "data.gouv.fr" not in u
-                          and "schema.org" not in u
-                          and "w3.org" not in u
-                      ):
-                          return u
-              return None
-
           def check_url_alive(url):
+              if is_blocked_url(url):
+                  return False
               headers = {
                   "User-Agent": "Mozilla/5.0 (compatible; NVO987TourismeChecker/1.0; +https://tourisme.nvo987.eu)",
                   "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
@@ -298,6 +304,9 @@ jobs:
               req_get = urllib.request.Request(url, headers=headers, method="GET")
               try:
                   with urllib.request.urlopen(req_get, timeout=TIMEOUT_SEC) as resp:
+                      final_url = resp.geturl() or url
+                      if is_blocked_url(final_url):
+                          return False
                       code = getattr(resp, "status", None) or resp.getcode()
                       if code in DEAD_STATUSES:
                           return False
@@ -492,7 +501,7 @@ jobs:
                   skipped_non_tourist += 1
                   continue
 
-              site_url = extract_any_external_url(norm_row)
+              site_url = extract_real_website(norm_row)
               if not site_url:
                   skipped_no_url += 1
                   continue
@@ -572,7 +581,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update tourisme.json (international tourism filter)"
+            git commit -m "Auto-update tourisme.json (clean external websites only)"
             git pull --rebase --autostash origin main
             git push
           fi
