@@ -24,8 +24,8 @@
           <a href="#contact" data-i18n="navContact">Contact</a>
         </nav>
         <div class="lang-switch" id="langSwitch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
     </div>
@@ -169,6 +169,17 @@
     (function () {
       const STORAGE_KEY = "nvo987_tourisme_lang";
 
+      const BLOCKED_URL_PARTS = [
+        "datatourisme.fr",
+        "datatourisme.gouv.fr",
+        "data.gouv.fr",
+        "schema.org",
+        "w3.org",
+        "purl.org",
+        "/ontology",
+        "/describe"
+      ];
+
       const UI_TEXT = {
         fr: {
           docTitle: "NVO987 Tourisme — Découvrir la France",
@@ -299,7 +310,15 @@
       const langSwitch = document.getElementById("langSwitch");
       const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
 
-      let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "fr";
+      function getSavedLang() {
+        try {
+          return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "fr";
+        } catch (_) {
+          return "fr";
+        }
+      }
+
+      let currentLang = getSavedLang();
       let allItems = [];
       let rawSourceDate = "";
       let rawLocalDate = "";
@@ -314,6 +333,17 @@
           .replace(/[\u0300-\u036f]/g, "")
           .replace(/\s+/g, " ")
           .trim();
+      }
+
+      function getSafeExternalUrl(rawUrl) {
+        const s = String(rawUrl || "").trim();
+        if (!s) return "";
+        if (!/^https?:\/\//i.test(s)) return "";
+        const low = s.toLowerCase();
+        if (BLOCKED_URL_PARTS.some((part) => low.includes(part))) {
+          return "";
+        }
+        return s;
       }
 
       function cleanOntologyPart(rawPart, lang) {
@@ -343,11 +373,23 @@
 
         if (str.includes("http") || str.includes("#") || str.includes("|")) {
           const parts = str.split("|").map((p) => cleanOntologyPart(p, lang)).filter(Boolean);
-          const priorityOrder = ["Cycling tour", "Cyclotourisme", "Walking tour", "Randonnée pédestre", "Tour & route", "Itinéraire & visite", "Museum", "Musée", "Cultural heritage", "Patrimoine culturel", "Sports & leisure", "Sport & loisirs"];
+          const priorityOrder = [
+            "Cycling tour", "Cyclotourisme",
+            "Walking tour", "Randonnée pédestre",
+            "Tour & route", "Itinéraire & visite",
+            "Museum", "Musée",
+            "Cultural heritage", "Patrimoine culturel",
+            "Sports & leisure", "Sport & loisirs"
+          ];
           for (const pLabel of priorityOrder) {
             if (parts.includes(pLabel)) return pLabel;
           }
-          const filtered = parts.filter((p) => !["Tourist site", "Site touristique", "Point of interest", "Lieu d’intérêt", "Curated route", "Parcours"].includes(p));
+          const generic = new Set([
+            "Tourist site", "Site touristique",
+            "Point of interest", "Lieu d’intérêt",
+            "Curated route", "Parcours"
+          ]);
+          const filtered = parts.filter((p) => !generic.has(p));
           return filtered[0] || parts[0] || UI_TEXT[lang].defaultCategory;
         }
 
@@ -413,10 +455,13 @@
       }
 
       function applyLanguage(lang) {
-        currentLang = lang === "en" ? "en" : "fr";
+        const nextLang = lang === "en" ? "en" : "fr";
+        currentLang = nextLang;
+
         try {
           localStorage.setItem(STORAGE_KEY, currentLang);
         } catch (_) {}
+
         document.documentElement.lang = currentLang;
 
         const t = UI_TEXT[currentLang];
@@ -505,10 +550,11 @@
           card.appendChild(period);
         }
 
-        if (item.url && String(item.url).trim()) {
+        const safeUrl = getSafeExternalUrl(item.url);
+        if (safeUrl) {
           const link = document.createElement("a");
           link.className = "card-link";
-          link.href = String(item.url).trim();
+          link.href = safeUrl;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.innerHTML = `<span>${t.siteOfficial}</span><span class="arrow" aria-hidden="true">&rarr;</span>`;
@@ -577,11 +623,21 @@
         debounceTimer = setTimeout(render, 80);
       }
 
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetLang = btn.getAttribute("data-lang");
+          if (targetLang) {
+            applyLanguage(targetLang);
+          }
+        });
+      });
+
       if (langSwitch) {
         langSwitch.addEventListener("click", (e) => {
-          const btn = e.target.closest(".lang-btn");
-          if (btn && btn.dataset.lang) {
-            applyLanguage(btn.dataset.lang);
+          const btn = e.target && e.target.closest ? e.target.closest(".lang-btn") : null;
+          if (btn && btn.getAttribute("data-lang")) {
+            applyLanguage(btn.getAttribute("data-lang"));
           }
         });
       }
