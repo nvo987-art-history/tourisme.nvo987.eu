@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T12:28:04Z",
+  "updated_at": "2026-12-05T13:02:01Z",
   "source_updated_at": "2026-12-05T04:10:31.618000+00:00",
   "source": "DATAtourisme : la plateforme nationale des données touristiques (data.gouv.fr / DATAtourisme, Licence Ouverte 2.0)",
   "records": [
@@ -128,15 +128,6 @@
       "department": null,
       "region": null,
       "url": "https://explore.doubs.fr/trek/266"
-    },
-    {
-      "title": "Alpages par les crêtes - n° 77",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Métabief",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3861"
     },
     {
       "title": "Architecture moderne et passé industriel",
@@ -679,15 +670,6 @@
       "url": "https://quercy-outdoor.fr/fr/parcours/214363"
     },
     {
-      "title": "Bords de l'Ognon",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Rougemont",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3897"
-    },
-    {
       "title": "Bords de Loire et Le Puy en Velay",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -821,15 +803,6 @@
       "department": null,
       "region": null,
       "url": "http://www.captaindodouce.fr/"
-    },
-    {
-      "title": "Cascade de Vermondans - n° 44",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Pierrefontaine-les-Varans",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4155"
     },
     {
       "title": "CASTELMAURE",
@@ -2425,15 +2398,6 @@
       "url": "https://www.europeanwaterways.com/fleet/renaissance/"
     },
     {
-      "title": "Crêtes franco-suisses - n° 35",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Montbenoît|25650",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4029"
-    },
-    {
       "title": "CycloRoute71",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -3406,6 +3370,15 @@
       "url": "https://www.gorgesdelaloire.fr/"
     },
     {
+      "title": "Faucogney-et-la-mer, Cité de caractere Bourgogne-Franche-Comté",
+      "category": "https://www.datatourisme.fr/ontology/core#CulturalSite|https://www.datatourisme.fr/ontology/core#MilitaryCemetery|https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#ReligiousSite|https://www.datatourisme.fr/ontology/core#RemarkableBuilding|https://www.datatourisme.fr/ontology/core#RemembranceSite|https://www.datatourisme.fr/ontology/core#Chapel|https://www.datatourisme.fr/ontology/core#Church|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#Tower|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Faucogney-et-la-Mer",
+      "department": null,
+      "region": null,
+      "url": "http://www.les1000etangs.com/"
+    },
+    {
       "title": "Fayl-Billot : Jardin des plaisirs",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -3710,15 +3683,6 @@
       "department": null,
       "region": null,
       "url": "http://www.harasdusottier.fr/"
-    },
-    {
-      "title": "Hauts et Bas de Bretonvillers",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Bretonvillers",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4154"
     },
     {
       "title": "Historial Jeanne d'Arc",
@@ -4216,6 +4180,15 @@
       "url": "https://explore.doubs.fr/trek/3856"
     },
     {
+      "title": "La Côte du Fol - n° 106",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Vuillecin",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3933"
+    },
+    {
       "title": "La Dame Verte Bois de Poligny - 112B",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -4457,15 +4430,6 @@
       "department": null,
       "region": null,
       "url": "https://www.aubrac-gorgesdutarn.com/"
-    },
-    {
-      "title": "La Meuthiarde - N°40",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Mouthe",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3915"
     },
     {
       "title": "La Montagne",
@@ -5224,15 +5188,6 @@
       "url": "https://www.jura-outdoor.com/trek/1660"
     },
     {
-      "title": "La Violette n° 47",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Pierrefontaine-les-Varans",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4100"
-    },
-    {
       "title": "La Voie Bleue en Bourgogne",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -5611,15 +5566,6 @@
       "url": "http://www.hautpaysdopale.com/"
     },
     {
-      "title": "Le Crouzet - n° 59",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Le Crouzet",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3890"
-    },
-    {
       "title": "Le Crêt Joli - 8B",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -5692,15 +5638,6 @@
       "url": "https://explore.doubs.fr/trek/3657"
     },
     {
-      "title": "Le Franco-Suisse - n° 10",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Pontarlier",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3926"
-    },
-    {
       "title": "Le Gaillardon - 66R",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -5744,15 +5681,6 @@
       "department": null,
       "region": null,
       "url": "https://quercy-outdoor.fr/fr/parcours/219313"
-    },
-    {
-      "title": "Le Grand-Bois - n° 111",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Chaffois",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3935"
     },
     {
       "title": "Le Gros-Horloge",
@@ -5800,15 +5728,6 @@
       "url": "https://www.pnr-armorique.fr/destination-parc/vivez-lexperience-kalon-menez-are/"
     },
     {
-      "title": "Le Lernier - N° 63",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Chaux-Neuve",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3887"
-    },
-    {
       "title": "Le Lot de Saint-Laurent-d'Olt à Pomayrols (no kill)",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -5834,6 +5753,15 @@
       "department": null,
       "region": null,
       "url": "https://lemans.fr/"
+    },
+    {
+      "title": "Le Massif - n° 8",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Labergement-Sainte-Marie",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3857"
     },
     {
       "title": "Le Maury",
@@ -6709,6 +6637,15 @@
       "url": "https://www.jura-outdoor.com/trek/1891"
     },
     {
+      "title": "Les Granges-Dessus - n° 81",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Granges-Narboz",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/3929"
+    },
+    {
       "title": "Les Gyps",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -6851,15 +6788,6 @@
       "department": null,
       "region": null,
       "url": "http://www.ca2bm.fr/"
-    },
-    {
-      "title": "Les Meix - n° 76",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Rochejean",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3862"
     },
     {
       "title": "Les Monts",
@@ -7573,15 +7501,6 @@
       "url": "https://explore.doubs.fr/trek/3853"
     },
     {
-      "title": "Montagnes du Lomont",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "L'Isle-sur-le-Doubs",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/3894"
-    },
-    {
       "title": "Montjay",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -7661,15 +7580,6 @@
       "department": null,
       "region": null,
       "url": "https://www.jura-outdoor.com/trek/1288"
-    },
-    {
-      "title": "Mouthe - Saint Sorlin - n°13",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Mouthe",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4013"
     },
     {
       "title": "Multi-activités Lajoux",
@@ -9857,15 +9767,6 @@
       "department": null,
       "region": null,
       "url": "https://www.rando-pyreneesaudoises.com/sentiers-pyrenees-audoises/tous-les-sentiers/49-ruisseau-de-la-fage/"
-    },
-    {
-      "title": "Sablière de Geneuille",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Geneuille",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/4323"
     },
     {
       "title": "Saint- Michel et Koréjou",
