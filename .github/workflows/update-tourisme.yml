@@ -58,7 +58,7 @@ jobs:
               "decembre": 12, "dec": 12, "décembre": 12,
           }
 
-          # Külföldi turisták számára releváns turisztikai és kulturális jelek
+          # Külföldi turisták számára releváns turisztikai, kulturális és túra-jelek
           TOURIST_SIGNALS = (
               "international",
               "foreign",
@@ -109,25 +109,17 @@ jobs:
               "nice",
               "lyon",
               "marseille",
-          )
-
-          # Kizárandó túraútvonalak, kerékpáros körutak, helyi/adminisztratív zaj
-          EXCLUDE_SIGNALS = (
-              "boucle",
-              "cycling",
-              "cyclotourisme",
-              "cyclingtour",
-              "walkingtour",
-              "velo",
-              "vélo",
-              "vtt",
               "randonnee",
               "randonnée",
               "sentier",
-              "itineraire",
-              "itinéraire",
-              "pedestre",
-              "pédestre",
+              "chemin",
+              "itinerary",
+              "hiking",
+              "trail",
+          )
+
+          # Csak a helyi/adminisztratív zaj kizárása (túraútvonalak maradnak)
+          EXCLUDE_SIGNALS = (
               "reserve aux habitants",
               "réservé aux habitants",
               "habitants de la commune",
@@ -171,6 +163,10 @@ jobs:
               "/ontology",
               "/describe",
               "facebook.com/sharer",
+              "maps.var.fr",
+              "/portal/apps/",
+              "arcgis.com",
+              "storymaps.arcgis.com",
               *FACEBOOK_DOMAINS,
           )
 
