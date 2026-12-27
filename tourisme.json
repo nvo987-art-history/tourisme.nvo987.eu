@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:08:22Z",
+  "updated_at": "2026-12-27T11:30:16Z",
   "source_updated_at": "2026-12-27T04:06:44.154000+00:00",
   "source": "DATAtourisme : la plateforme nationale des données touristiques (data.gouv.fr / DATAtourisme, Licence Ouverte 2.0)",
   "records": [
@@ -146,6 +146,15 @@
       "department": null,
       "region": null,
       "url": "https://www.campingdelariviere.com/fr/"
+    },
+    {
+      "title": "Aiguillons de Brasse",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Mouthier-Haute-Pierre",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/1735-Aiguillons-de-Brasse"
     },
     {
       "title": "Alloue sentier de la Voie Latine",
@@ -922,15 +931,6 @@
       "url": "https://tourisme.legrandcharolais.fr/"
     },
     {
-      "title": "Balade Verte - Le grand Mornay (M2)",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Mornay",
-      "department": null,
-      "region": null,
-      "url": "https://www.instagram.com/tourismelegrandcharolais/?hl=fr"
-    },
-    {
       "title": "Balade vélo de Nancy à la Colline de Sion",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -1064,6 +1064,15 @@
       "department": null,
       "region": null,
       "url": "https://charente-maritime.ffrandonnee.fr/"
+    },
+    {
+      "title": "Balcon du village - N°28",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Chapelle-des-Bois",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/212-Balcon-du-village---N28"
     },
     {
       "title": "Base de Canoë Kayak et Paddle Ambialet",
@@ -1903,15 +1912,6 @@
       "url": "https://royanatlantique.loopi-velo.fr/parcours/a-cheval/9c008c09-1bd3-48c5-9db6-498e77dc9b51/randonnee-a-cheval-foret-de-la-coubre-boucle-1"
     },
     {
-      "title": "Brisepoutot et la Batterie des Roches",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Pont-de-Roide-Vermondans",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/1568-Brisepoutot-et-la-Batterie-des-Roches"
-    },
-    {
       "title": "BSN AVENTURE - Etang des Bois",
       "category": "http://purl.org/ontology/olo/core#OrderedList|http://schema.org/Product|https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Product|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#ActivityProvider|https://www.datatourisme.fr/ontology/core#Course|https://www.datatourisme.fr/ontology/core#EquipmentRentalShop|https://www.datatourisme.fr/ontology/core#FreePractice|https://www.datatourisme.fr/ontology/core#Practice|https://www.datatourisme.fr/ontology/core#ServiceProvider|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#Rental|https://www.datatourisme.fr/ontology/core#EquipmentRental|https://www.datatourisme.fr/ontology/core#IntroductionCourse|https://www.datatourisme.fr/ontology/core#LeisureSportActivityProvider",
       "period": null,
@@ -2137,15 +2137,6 @@
       "url": "https://www.xaintrie-val-dordogne.fr/nos-competences/tourisme/guide-des-loisirs"
     },
     {
-      "title": "Chapelle de la Tête Ronde - Menou",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Menou",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/Rl2mVQQOo1"
-    },
-    {
       "title": "Chasse au trésor OLC",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#RoadTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -2297,24 +2288,6 @@
       "department": null,
       "region": null,
       "url": "https://www.fenelon-tourisme.com/"
-    },
-    {
-      "title": "Chemin des écrivains : Romain Rolland - Brèves - Villiers-sur-Yonne",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Brèves",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/iZ8YLcWqXp"
-    },
-    {
-      "title": "Chemin des écrivains : Romain Rolland - Dornecy",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Dornecy",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/topos/g4YSHnHjzG"
     },
     {
       "title": "Chemin du Puits",
@@ -2812,15 +2785,6 @@
       "url": "https://www.tourisme-epinal.com/sejourner/nos-circuits/circuit-de-bertramenil-etang-du-bult-501945"
     },
     {
-      "title": "Circuit de Corbelin - La-Chapelle-Saint-André",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "La Chapelle-Saint-André",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/A3zo72gBKW"
-    },
-    {
       "title": "Circuit de cyclotourisme: Tour du Pays Rhin-Vignoble-Grand Ballon",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -3046,15 +3010,6 @@
       "url": "https://www.cdpne.org/la-reserve-naturelle-nationale-grand-pierre-et-vitain/"
     },
     {
-      "title": "Circuit de la source Champmorin - Trucy-l'Orgueilleux",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Trucy-l'Orgueilleux",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/icdqH6H0Ve"
-    },
-    {
       "title": "Circuit de la Thur",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -3089,15 +3044,6 @@
       "department": null,
       "region": null,
       "url": "http://www.lesrandonneursdusaintois.fr/medias/files/118.pdf"
-    },
-    {
-      "title": "Circuit de Pierre Fiche - RIX",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Rix",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/E2OsK58JVF"
     },
     {
       "title": "Circuit de Planoise",
@@ -3496,15 +3442,6 @@
       "url": "https://www.visitlimousin.com/"
     },
     {
-      "title": "Circuit du méandre de l'Yonne",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Chevroches",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/YqEMgmh5M9"
-    },
-    {
       "title": "Circuit du Patrimoine",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#EducationalTrail|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -3557,15 +3494,6 @@
       "department": null,
       "region": null,
       "url": "https://www.sentiers-de-la-linotte.com/"
-    },
-    {
-      "title": "Circuit du Val Sainte-Eugénie - Varzy-Courcelles",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Varzy",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/XWvvvxBtJI"
     },
     {
       "title": "Circuit du Vieux-Hombourg",
@@ -3737,15 +3665,6 @@
       "department": null,
       "region": null,
       "url": "https://www.tourisme-epinal.com/sejourner/nos-circuits/circuit-gumenil-2101749"
-    },
-    {
-      "title": "Circuit histoire - Varzy-Oudan",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Varzy",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/v98W9fzMpl"
     },
     {
       "title": "Circuit historique",
@@ -4097,15 +4016,6 @@
       "department": null,
       "region": null,
       "url": "https://www.closdecaveau.com/"
-    },
-    {
-      "title": "Circuit panoramique - Varzy-Villiers-le-Sec",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Varzy",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/LpDB7Iqrvm"
     },
     {
       "title": "Circuit patrimoine de La Baume",
@@ -5818,6 +5728,15 @@
       "url": "https://www.mairie-sainteconsorce.fr/"
     },
     {
+      "title": "Entre Ciel et Loue",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Montgesoye",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/1743-Entre-Ciel-et-Loue"
+    },
+    {
       "title": "Entre lac et forêt",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -6157,7 +6076,7 @@
       "address_city": "Hauts de Bienne",
       "department": null,
       "region": null,
-      "url": "https://www.instagram.com/ot_haut_jura_arcade/?hl=fr"
+      "url": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fot_haut_jura_arcade%2F%3Fhl%3Dfr&is_from_rle"
     },
     {
       "title": "Geocaching",
@@ -6302,6 +6221,15 @@
       "department": null,
       "region": null,
       "url": "https://www.escapadenature-sansvoiture.fr/8-sites/32-escapade-herault-aude"
+    },
+    {
+      "title": "Grotte à Pierre du Bourg - N°18",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Chapelle-des-Bois",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/210-Grotte-a-Pierre-du-Bourg---N18"
     },
     {
       "title": "Groupe Alpinisme Montagne Escalade Val de l'Indre",
@@ -6500,15 +6428,6 @@
       "department": null,
       "region": null,
       "url": "https://www.ville-revin.fr/"
-    },
-    {
-      "title": "Halte fluviale (capitainerie) de Vireux-Wallerand",
-      "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#FluvialTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Vireux-Wallerand",
-      "department": null,
-      "region": null,
-      "url": "https://vireuxwallerand.fr/"
     },
     {
       "title": "Haras des Villards",
@@ -7555,6 +7474,15 @@
       "url": "https://www.paysdevire-normandie-tourisme.fr/"
     },
     {
+      "title": "La Perle Franco-suisse",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Goumois",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/183-La-Perle-Franco-suisse"
+    },
+    {
       "title": "La petite Cerelloise - Randonnée en Nord-Touraine",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -7897,15 +7825,6 @@
       "url": "https://www.latitudenordique.fr/"
     },
     {
-      "title": "Lavoirs et Fontaines",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Placey",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/2208-Lavoirs-et-Fontaines"
-    },
-    {
       "title": "Le  Moulin de la Laurède",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#EducationalTrail|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -7975,7 +7894,7 @@
       "address_city": "Le Chambon-sur-Lignon",
       "department": null,
       "region": null,
-      "url": "https://arbre-vagabond.fr/"
+      "url": "http://www.arbre-vagabond.fr/"
     },
     {
       "title": "Le Chemin du Mont-Saint-Michel au Monte Gargano - Etape Sougy-Orléans",
@@ -8317,7 +8236,7 @@
       "address_city": "Arles",
       "department": null,
       "region": null,
-      "url": "https://www.arlestourisme.com/fr/?20261227120640"
+      "url": "https://www.arlestourisme.com/fr/?20261227122833"
     },
     {
       "title": "Le Secret de Leonardo",
@@ -8563,15 +8482,6 @@
       "url": "https://www.cirkwi.com/fr/circuit/63520-le-tour-de-rignac"
     },
     {
-      "title": "Le Tour des Hameaux",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Briant",
-      "department": null,
-      "region": null,
-      "url": "https://www.brionnais-tourisme.fr/"
-    },
-    {
       "title": "Le tour des étangs",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -8642,6 +8552,15 @@
       "department": null,
       "region": null,
       "url": "https://www.jura-outdoor.com/trek/1928"
+    },
+    {
+      "title": "Lembeye : L'ancienne capitale du Vic-Bilh",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Lembeye",
+      "department": null,
+      "region": null,
+      "url": "https://www.bearnmadiran-tourisme.fr/"
     },
     {
       "title": "Les 2 combes",
@@ -8968,6 +8887,15 @@
       "url": "https://www.cirkwi.com/fr/circuit/325285-les-heros-d-orfeuil"
     },
     {
+      "title": "Les Lacs - N°24",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Chapelle-des-Bois",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/213-Les-Lacs---N24"
+    },
+    {
       "title": "Les Maisons des Rochers (VTT)",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -9002,15 +8930,6 @@
       "department": null,
       "region": null,
       "url": "https://www.lac-annecy.com/"
-    },
-    {
-      "title": "Les Passeurs - N°20",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Chapelle-des-Bois",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/211-Les-Passeurs---N20"
     },
     {
       "title": "Les pelouses calcaires",
@@ -9256,15 +9175,6 @@
       "url": "https://www.lagirondedusud.com/"
     },
     {
-      "title": "Les énergies d'hier et d'aujourd'hui",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Saint-Avold",
-      "department": null,
-      "region": null,
-      "url": "https://www.ffct-moselle.org/"
-    },
-    {
       "title": "Les étangs",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -9382,6 +9292,15 @@
       "url": "https://www.tourismecoeurdebeauce.fr/votre-sejour/loffice-de-tourisme/location-de-velos/"
     },
     {
+      "title": "Mansle Canoë Kayak",
+      "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#FluvialTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Mansle-les-Fontaines",
+      "department": null,
+      "region": null,
+      "url": "https://canoemansle.fr/"
+    },
+    {
       "title": "Marathon des Vins de la Côte Chalonnaise",
       "category": "https://www.datatourisme.fr/ontology/core#CulturalEvent|https://www.datatourisme.fr/ontology/core#EntertainmentAndEvent|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SaleEvent|https://www.datatourisme.fr/ontology/core#ChildrensEvent|https://www.datatourisme.fr/ontology/core#Market|https://www.datatourisme.fr/ontology/core#Rambling|https://www.datatourisme.fr/ontology/core#SocialEvent|https://www.datatourisme.fr/ontology/core#SportsCompetition|https://www.datatourisme.fr/ontology/core#SportsEvent|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://schema.org/Event|http://purl.org/ontology/olo/core#OrderedList|http://schema.org/SaleEvent|http://schema.org/SocialEvent|http://schema.org/SportsEvent",
       "period": null,
@@ -9454,6 +9373,15 @@
       "url": "https://www.rendezvousenforez.com/"
     },
     {
+      "title": "Mont d'Évillers",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Évillers",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/1737-Mont-d-Evillers"
+    },
+    {
       "title": "Mont de Guillon",
       "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -9470,6 +9398,15 @@
       "department": null,
       "region": null,
       "url": "https://explore.doubs.fr/trek/152-Mont-Dommage"
+    },
+    {
+      "title": "Mont Germain",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Mouthier-Haute-Pierre",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/1736-Mont-Germain"
     },
     {
       "title": "Mont-Vouillot depuis Les Fins N°27",
@@ -9517,13 +9454,13 @@
       "url": "https://www.visorando.com/randonnee-circuit-du-roy-de-maire/"
     },
     {
-      "title": "Mur archéologique",
+      "title": "Mène ton enquête",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#EducationalTrail|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
-      "address_city": "Trigance",
+      "address_city": "Grenoble",
       "department": null,
       "region": null,
-      "url": "https://trigance.fr/"
+      "url": "https://www.calameo.com/read/003942615779cce1d556f"
     },
     {
       "title": "Nature et Horizons - Circuit n°38",
@@ -9533,6 +9470,15 @@
       "department": null,
       "region": null,
       "url": "https://www.visorando.com/randonnee-nature-et-horizons-au-depart-d-orches/"
+    },
+    {
+      "title": "Navailles-Angos : dans le vallon de Navailles",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Navailles-Angos",
+      "department": null,
+      "region": null,
+      "url": "https://www.bearnmadiran-tourisme.fr/decouvrir/terrain-de-jeux-de-loisirs/balades-randonnees/toutes-les-balades-randonnees/"
     },
     {
       "title": "Nouméa à pied : Shopping",
@@ -10813,15 +10759,6 @@
       "url": "https://www.lesarcs.com/fr"
     },
     {
-      "title": "Promenade dans la campagne icaunaise",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Coulanges-sur-Yonne",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/TcshyXIGuj"
-    },
-    {
       "title": "Promenade de Chef de Baie",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -11902,15 +11839,6 @@
       "url": "https://www.golfe-sainttropez-tourisme.fr/"
     },
     {
-      "title": "Randonnée à La Fermeté / Circuit \"De Cigogne à la Chaluère\"",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "La Fermeté",
-      "department": null,
-      "region": null,
-      "url": "https://www.sud-nivernais.fr/"
-    },
-    {
       "title": "Randonnées à thèmes au pays de George Sand",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Product|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#AccompaniedPractice|https://www.datatourisme.fr/ontology/core#ActivityProvider|https://www.datatourisme.fr/ontology/core#Practice|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#LeisureSportActivityProvider|http://purl.org/ontology/olo/core#OrderedList|http://schema.org/Product",
       "period": null,
@@ -11945,6 +11873,15 @@
       "department": null,
       "region": null,
       "url": "https://explore.doubs.fr/trek/1730-Roche-de-Hautepierre"
+    },
+    {
+      "title": "Rocher du Moine",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Mouthier-Haute-Pierre",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/1734-Rocher-du-Moine"
     },
     {
       "title": "Rognes : Caireval - circuit VTT 1",
@@ -12251,6 +12188,15 @@
       "department": null,
       "region": null,
       "url": "https://www.saintesmaries.com/"
+    },
+    {
+      "title": "SARL Ecuries de Laleuf",
+      "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Product|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#AccompaniedPractice|https://www.datatourisme.fr/ontology/core#ActivityProvider|https://www.datatourisme.fr/ontology/core#Practice|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#LeisureSportActivityProvider|https://www.datatourisme.fr/ontology/core#FirstPractice|http://purl.org/ontology/olo/core#OrderedList|http://schema.org/Product",
+      "period": null,
+      "address_city": "Saint-Maur",
+      "department": null,
+      "region": null,
+      "url": "https://www.laleuf.com/"
     },
     {
       "title": "Se mettre des étoiles plein les yeux en écoutant le bruit de l'eau",
@@ -13702,15 +13648,6 @@
       "url": "https://www.ecomuseebresse.fr/"
     },
     {
-      "title": "Sentier piéton botanique de Plan Pichu",
-      "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#EducationalTrail|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Aime-la-Plagne",
-      "department": null,
-      "region": null,
-      "url": "https://www.sigranier.fr/"
-    },
-    {
       "title": "Sentier pédagogique \"découvrir la forêt de Bas\"",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#EducationalTrail|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -13943,15 +13880,6 @@
       "department": null,
       "region": null,
       "url": "https://sentiersb.fr/"
-    },
-    {
-      "title": "Sentier thématique du Marais de Chirens",
-      "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|https://www.datatourisme.fr/ontology/core#EducationalTrail|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Chirens",
-      "department": null,
-      "region": null,
-      "url": "https://www.isere.fr/eau-environnement/espaces-naturels-sensibles-biodiversite"
     },
     {
       "title": "Sentier vigneron de Château Paradis",
@@ -14368,15 +14296,6 @@
       "url": "https://ccandainepassais.org/"
     },
     {
-      "title": "Tour de Burgille",
-      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Burgille",
-      "department": null,
-      "region": null,
-      "url": "https://explore.doubs.fr/trek/2207-Tour-de-Burgille"
-    },
-    {
       "title": "Tour de l'Ancienne Eglise",
       "category": "https://www.datatourisme.fr/ontology/core#CulturalSite|https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#ReligiousSite|https://www.datatourisme.fr/ontology/core#RemarkableBuilding|https://www.datatourisme.fr/ontology/core#Church|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#Tower|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -14564,6 +14483,15 @@
       "department": null,
       "region": null,
       "url": "https://explore.doubs.fr/trek/112-Tourbieres-de-Frasne-Bouverans-(Grande-boucle---depart-Moulin)"
+    },
+    {
+      "title": "Tourbières de Frasne-Bouverans (Petite boucle)",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Frasne",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/176-Tourbieres-de-Frasne-Bouverans-(Petite-boucle)"
     },
     {
       "title": "Tourisme Équestre - Ranch'O'Palles",
@@ -14755,6 +14683,15 @@
       "url": "https://explore.doubs.fr/trek/1467-Vieux-Tilleul"
     },
     {
+      "title": "Vignes de Croux",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Lods",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/1738-Vignes-de-Croux"
+    },
+    {
       "title": "Village de Salives - labellisé Cités de Caractère",
       "category": "https://www.datatourisme.fr/ontology/core#CulturalSite|https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#ReligiousSite|https://www.datatourisme.fr/ontology/core#RemarkableBuilding|https://www.datatourisme.fr/ontology/core#Church|https://www.datatourisme.fr/ontology/core#TechnicalHeritage|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#Tower|https://www.datatourisme.fr/ontology/core#DefenceSite|https://www.datatourisme.fr/ontology/core#Dungeon|https://www.datatourisme.fr/ontology/core#FortifiedSet|https://www.datatourisme.fr/ontology/core#WashHouse|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -14935,15 +14872,6 @@
       "url": "https://www.ventouxprovence.fr/accueil.html"
     },
     {
-      "title": "VTT n°29 - Petit tour de l'Eze",
-      "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Pertuis",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/TfSUan8LOg"
-    },
-    {
       "title": "VTT n°3 - Grand Tour du Pays d’Aigues - GPS",
       "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
       "period": null,
@@ -14951,15 +14879,6 @@
       "department": null,
       "region": null,
       "url": "https://www.veloloisirprovence.com/page/le-pays-d-aigues-a-velo"
-    },
-    {
-      "title": "VTT n°30 - Entre vignes et oliviers",
-      "category": "https://www.datatourisme.fr/ontology/core#PlaceOfInterest|https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#SportsAndLeisurePlace|https://www.datatourisme.fr/ontology/core#CyclingTour|https://www.datatourisme.fr/ontology/core#Tour|http://purl.org/ontology/olo/core#OrderedList",
-      "period": null,
-      "address_city": "Pertuis",
-      "department": null,
-      "region": null,
-      "url": "https://www.visugpx.com/Nqzz34Nk7E"
     },
     {
       "title": "VTT n°4 - La D'Vall",
@@ -14978,6 +14897,15 @@
       "department": null,
       "region": null,
       "url": "https://www.bpa-laceguzon.fr/"
+    },
+    {
+      "title": "Vy aux Moines",
+      "category": "https://www.datatourisme.fr/ontology/core#PointOfInterest|https://www.datatourisme.fr/ontology/core#Tour|https://www.datatourisme.fr/ontology/core#WalkingTour|http://purl.org/ontology/olo/core#OrderedList",
+      "period": null,
+      "address_city": "Pays-de-Montbenoît",
+      "department": null,
+      "region": null,
+      "url": "https://explore.doubs.fr/trek/1683-Vy-aux-Moines"
     },
     {
       "title": "Vélo Val de Loire - location de vélos - Loire à Vélo - Montargis",
