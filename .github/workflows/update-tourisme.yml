@@ -31,6 +31,7 @@ jobs:
           import zipfile
           from concurrent.futures import ThreadPoolExecutor, as_completed
           from datetime import datetime, timezone
+          from urllib.parse import urlparse, urlunparse
 
           MAX_WORKERS = 32
           TIMEOUT_SEC = 6
@@ -149,6 +150,17 @@ jobs:
               "recrutement",
           )
 
+          FACEBOOK_DOMAINS = (
+              "facebook.com",
+              "m.facebook.com",
+              "mbasic.facebook.com",
+              "l.facebook.com",
+              "lm.facebook.com",
+              "fb.com",
+              "fb.watch",
+              "fb.me",
+          )
+
           BLOCKED_URL_FRAGMENTS = (
               "datatourisme.fr",
               "datatourisme.gouv.fr",
@@ -159,6 +171,7 @@ jobs:
               "/ontology",
               "/describe",
               "facebook.com/sharer",
+              *FACEBOOK_DOMAINS,
           )
 
           SPAM_KEYWORDS = (
@@ -212,9 +225,52 @@ jobs:
                               return sval
               return None
 
+          def is_facebook_url(url):
+              if not url:
+                  return False
+              try:
+                  host = (urlparse(url).hostname or "").lower()
+              except Exception:
+                  return False
+              if host.startswith("www."):
+                  host = host[4:]
+              return any(host == d or host.endswith("." + d) for d in FACEBOOK_DOMAINS)
+
           def is_blocked_url(url):
               low = (url or "").lower()
-              return any(frag in low for frag in BLOCKED_URL_FRAGMENTS)
+              if any(frag in low for frag in BLOCKED_URL_FRAGMENTS):
+                  return True
+              return is_facebook_url(url)
+
+          def canonicalize_url(url):
+              if not url:
+                  return None
+              try:
+                  parsed = urlparse(url.strip())
+              except Exception:
+                  return None
+              scheme = "https" if parsed.scheme in ("http", "https", "") else parsed.scheme.lower()
+              host = (parsed.hostname or "").lower()
+              if host.startswith("www."):
+                  host = host[4:]
+              if not host or "." not in host:
+                  return None
+              path = re.sub(r"/+$", "", parsed.path or "")
+              return urlunparse((scheme, host, path, "", "", ""))
+
+          def normalize_title_for_dedup(title, city=""):
+              t = norm_text(title or "")
+              c = norm_text(city or "")
+              t = re.sub(r"[^\w\s]", " ", t)
+              tokens = [
+                  tok for tok in t.split()
+                  if tok not in {"le", "la", "les", "l", "un", "une", "des", "du", "de", "the", "a", "an"}
+              ]
+              if c:
+                  c_clean = re.sub(r"[^\w\s]", " ", c).strip()
+                  if c_clean and tokens and tokens[-1] == c_clean:
+                      tokens = tokens[:-1]
+              return " ".join(tokens)
 
           def clean_external_url(raw_url):
               if not raw_url:
@@ -321,7 +377,7 @@ jobs:
 
           def check_url_alive(url):
               if is_blocked_url(url):
-                  return False
+                  return (False, None)
               headers = {
                   "User-Agent": "Mozilla/5.0 (compatible; NVO987TourismeChecker/1.0; +https://tourisme.nvo987.eu)",
                   "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
@@ -331,30 +387,33 @@ jobs:
                   with urllib.request.urlopen(req_get, timeout=TIMEOUT_SEC) as resp:
                       final_url = resp.geturl() or url
                       if is_blocked_url(final_url):
-                          return False
+                          return (False, None)
                       code = getattr(resp, "status", None) or resp.getcode()
                       if code in DEAD_STATUSES:
-                          return False
+                          return (False, None)
                       body = resp.read(65536).decode("utf-8", errors="ignore")
                       if is_spam_page(body):
-                          return False
-                      return True
+                          return (False, None)
+                      return (True, final_url)
               except urllib.error.HTTPError as err:
                   if err.code in DEAD_STATUSES:
-                      return False
+                      return (False, None)
                   if err.code in {403, 405}:
                       req_head = urllib.request.Request(url, headers=headers, method="HEAD")
                       try:
                           with urllib.request.urlopen(req_head, timeout=TIMEOUT_SEC) as resp:
+                              final_url = resp.geturl() or url
+                              if is_blocked_url(final_url):
+                                  return (False, None)
                               hcode = getattr(resp, "status", None) or resp.getcode()
-                              return hcode not in DEAD_STATUSES
+                              return (hcode not in DEAD_STATUSES, final_url)
                       except urllib.error.HTTPError as herr:
-                          return herr.code not in DEAD_STATUSES
+                          return (herr.code not in DEAD_STATUSES, url)
                       except Exception:
-                          return True
-                  return True
+                          return (True, url)
+                  return (True, url)
               except Exception:
-                  return False
+                  return (False, None)
 
           def fetch_json(url):
               req = urllib.request.Request(
@@ -450,7 +509,8 @@ jobs:
               raw_rows = parse_csv_bytes(raw_bytes, MAX_SCAN_ROWS)
 
           candidates = []
-          seen_keys = set()
+          seen_urls = set()
+          seen_title_city = set()
           skipped_no_url = 0
           skipped_expired = 0
           skipped_duplicate = 0
@@ -519,11 +579,22 @@ jobs:
                   skipped_no_url += 1
                   continue
 
-              dedup_key = (norm_text(title), norm_text(city), site_url.lower().rstrip("/"))
-              if dedup_key in seen_keys:
+              canon_url = canonicalize_url(site_url)
+              title_core = normalize_title_for_dedup(title, city)
+              city_norm = norm_text(city)
+
+              if canon_url and canon_url in seen_urls:
                   skipped_duplicate += 1
                   continue
-              seen_keys.add(dedup_key)
+
+              if len(title_core) >= 5 and (title_core, city_norm) in seen_title_city:
+                  skipped_duplicate += 1
+                  continue
+
+              if canon_url:
+                  seen_urls.add(canon_url)
+              if len(title_core) >= 5:
+                  seen_title_city.add((title_core, city_norm))
 
               candidates.append({
                   "title": title,
@@ -535,23 +606,54 @@ jobs:
                   "url": site_url
               })
 
-          print(f"Checking up to {MAX_URL_CHECKS} candidate URLs out of {len(candidates)}...")
-          unique_urls = sorted({item["url"] for item in candidates[:MAX_URL_CHECKS]})
-          candidate_slice = [c for c in candidates if c["url"] in set(unique_urls)]
-          alive_map = {}
+          candidate_slice = candidates[:MAX_URL_CHECKS]
+          unique_urls = sorted({item["url"] for item in candidate_slice})
+          print(f"Checking {len(unique_urls)} unique candidate URLs out of {len(candidates)}...")
+          check_results = {}
 
           with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
               future_to_url = {executor.submit(check_url_alive, u): u for u in unique_urls}
               for future in as_completed(future_to_url):
                   u = future_to_url[future]
                   try:
-                      alive_map[u] = bool(future.result())
+                      check_results[u] = future.result()
                   except Exception:
-                      alive_map[u] = False
+                      check_results[u] = (False, None)
 
-          all_records = [item for item in candidate_slice if alive_map.get(item["url"])]
+          final_seen_urls = set()
+          final_seen_title_city = set()
+          all_records = []
+          skipped_dead_or_spam = 0
+          skipped_final_duplicate = 0
+
+          for item in candidate_slice:
+              alive, final_url = check_results.get(item["url"], (False, None))
+              if not alive:
+                  skipped_dead_or_spam += 1
+                  continue
+
+              resolved_url = final_url or item["url"]
+              canon_final = canonicalize_url(resolved_url)
+              title_core = normalize_title_for_dedup(item["title"], item["address_city"])
+              city_norm = norm_text(item["address_city"])
+
+              if canon_final and canon_final in final_seen_urls:
+                  skipped_final_duplicate += 1
+                  continue
+              if len(title_core) >= 5 and (title_core, city_norm) in final_seen_title_city:
+                  skipped_final_duplicate += 1
+                  continue
+
+              if canon_final:
+                  final_seen_urls.add(canon_final)
+              if len(title_core) >= 5:
+                  final_seen_title_city.add((title_core, city_norm))
+
+              item_copy = dict(item)
+              item_copy["url"] = resolved_url
+              all_records.append(item_copy)
+
           all_records.sort(key=lambda x: x["title"].lower())
-          skipped_dead_or_spam = len(candidate_slice) - len(all_records)
 
           if not all_records:
               raise RuntimeError("0 élő és tiszta nemzetközi turisztikai rekord maradt az ellenőrzés után.")
@@ -574,6 +676,7 @@ jobs:
               f"skipped (non-tourist): {skipped_non_tourist}, "
               f"skipped (expired): {skipped_expired}, "
               f"skipped (duplicate): {skipped_duplicate}, "
+              f"skipped (final duplicate): {skipped_final_duplicate}, "
               f"skipped (no url): {skipped_no_url}, "
               f"skipped (dead/spam url): {skipped_dead_or_spam}"
           )
